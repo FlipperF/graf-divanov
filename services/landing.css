@@ -1,0 +1,141 @@
+.sofa-hero {
+  min-height: clamp(540px, 72svh, 740px);
+  align-items: center;
+}
+.sofa-hero .hero-body { padding-block: clamp(36px, 5vh, 60px) clamp(45px, 8vh, 90px); }
+.sofa-hero .hero-photo img { object-position: center 63%; }
+.sofa-hero h1 { font-size: clamp(2.45rem, 4.2cqw, 4.3rem); }
+.sofa-hero .hero-summary { width: min(54%, 49ch); }
+.sofa-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  margin-bottom: clamp(14px, 2vw, 27px);
+  color: #ead9d0;
+  font-size: .83rem;
+}
+.sofa-breadcrumbs > :not(:first-child)::before { margin-inline-end: 9px; content: "/"; }
+.sofa-breadcrumbs a { text-decoration-color: rgb(234 217 208 / .55); text-underline-offset: .2em; }
+
+.repair-guide { border-top: 1px solid var(--surface-line); }
+.repair-guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+}
+.repair-guide-photo { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--surface-line); border-radius: 8px; background: var(--surface-soft); }
+.repair-guide-photo img { display: block; width: 100%; height: auto; }
+.repair-guide-photo figcaption {
+  position: absolute;
+  inset: auto clamp(8px, 1vw, 16px) clamp(8px, 1vw, 16px);
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgb(47 15 24 / .84);
+  color: var(--paper);
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.repair-guide-copy { --repair-number-space: clamp(58px, 6vw, 104px); }
+.repair-guide-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--surface-line);
+  list-style: none;
+  counter-reset: repair-guide;
+}
+.repair-guide-list li {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(15px, 1.65vw, 25px);
+  padding-inline-start: var(--repair-number-space);
+  border-bottom: 1px solid var(--surface-line);
+  counter-increment: repair-guide;
+}
+.repair-guide-number {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+  color: var(--wine);
+  font-size: clamp(3.2rem, 6.2vw, 6.75rem);
+  font-weight: 850;
+  line-height: 1;
+  opacity: .065;
+  pointer-events: none;
+}
+.repair-guide-number::before { content: counter(repair-guide); }
+.repair-guide-copy h3 { margin-bottom: 7px; color: var(--wine); font-size: clamp(1.15rem, 1.85vw, 1.8rem); }
+.repair-guide-copy p { color: var(--muted); }
+.repair-guide-cta { margin-block-start: 22px; }
+
+@media (width > 760px) {
+  .repair-guide-photo { align-self: stretch; }
+  .repair-guide-photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+}
+
+.sofa-prices { border-block: 1px solid var(--surface-line); background: var(--surface-soft); }
+.sofa-price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(14px, 2vw, 28px); }
+.sofa-price-panel { overflow: hidden; border: 1px solid var(--surface-line); border-radius: 8px; background: var(--surface); }
+.sofa-price-panel h3 { padding: 14px clamp(14px, 2vw, 30px); background: var(--wine); color: var(--paper); }
+.sofa-price-panel dl { margin: 0; }
+.sofa-price-panel dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px clamp(14px, 2vw, 30px);
+  scroll-margin-block-start: 16px;
+}
+.sofa-price-panel dl > div + div { border-top: 1px solid var(--surface-line); }
+.sofa-price-panel dl > div:target { background: var(--gold-tint); }
+.sofa-price-panel dt, .sofa-price-value { color: var(--wine); font-weight: 680; }
+.sofa-price-value { margin: 0; white-space: nowrap; text-align: end; }
+.sofa-price-detail { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .875rem; }
+.sofa-price-footer { display: flex; justify-content: flex-end; margin-top: 22px; }
+
+@media (max-width: 960px) {
+  .sofa-hero { min-height: 0; }
+  .sofa-hero .hero-body { padding-block: 0; }
+  .sofa-hero h1 { font-size: clamp(1.7rem, 5.9cqw, 3.55rem); }
+  .sofa-hero .hero-summary { width: auto; }
+}
+@media (max-width: 640px) {
+  .sofa-hero h1 { font-size: clamp(1.48rem, 7.6cqw, 2.45rem); }
+  .sofa-price-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .repair-guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .repair-guide-list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 10px;
+    padding-inline-start: 0;
+  }
+  .repair-guide-number {
+    position: static;
+    z-index: auto;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    transform: none;
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--paper);
+    font-size: .85rem;
+    font-weight: 750;
+    opacity: 1;
+  }
+  .repair-guide-copy h3 { margin-bottom: 0; }
+  .repair-guide-copy p { grid-column: 1 / -1; }
+  .repair-guide-cta { width: 100%; }
+  .sofa-price-footer .button { width: 100%; }
+}
+@media (max-width: 360px) {
+  .sofa-price-panel dl > div { grid-template-columns: minmax(0, 1fr); }
+  .sofa-price-value { text-align: start; }
+}
