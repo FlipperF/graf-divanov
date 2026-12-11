@@ -1,5 +1,15 @@
 const activeCity = document.documentElement.dataset.region;
 
+if (location.protocol === "file:") {
+  document.querySelectorAll("a[href]").forEach((link) => {
+    const url = new URL(link.href);
+    if (url.protocol === "file:" && url.pathname.endsWith("/")) {
+      url.pathname += "index.html";
+      link.href = url.href;
+    }
+  });
+}
+
 document.querySelectorAll(".fabric-grid, .blog-grid").forEach((grid) => {
   grid.addEventListener("click", (event) => {
     if (event.target.closest(':is(.fabric-card, .blog-card)[href="#"]')) event.preventDefault();

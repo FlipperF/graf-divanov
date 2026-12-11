@@ -10,9 +10,9 @@
 <link href="../assets/favicon.png" rel="icon" sizes="64x64" type="image/png"/>
 <link href="../styles.css?v=shared-header" rel="stylesheet"/>
 <link href="../sections.css?v=news-placeholders" rel="stylesheet"/>
-<link href="../previews/overview.css?v=shared-header" rel="stylesheet"/>
+<link href="../overview.css?v=shared-header" rel="stylesheet"/>
 <script defer="" src="../forms.js?v=lead-message"></script>
-<script defer="" src="../main.js?v=news-placeholders"></script>
+<script defer="" src="../main.js?v=section-routes"></script>
 </head>
 <body class="home-page overview-page" id="top">
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" data-icon-sprite>
@@ -58,12 +58,12 @@
 </svg>
 <a class="skip" href="#main">К содержанию</a>
 <nav aria-label="Быстрые действия" class="site-rail">
-<a aria-label="Граф Диванов — главная" class="rail-logo" data-home-link="" href="../index.html#top"><img alt="" height="44" src="../assets/mark.webp" width="70"/></a>
+<a aria-label="Граф Диванов — главная" class="rail-logo" data-home-link="" href="../#top"><img alt="" height="44" src="../assets/mark.webp" width="70"/></a>
 <div class="rail-items">
 <button aria-haspopup="dialog" class="rail-action rail-action-primary" data-open-services="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-list"></use></svg><span>Услуги</span></button>
-<a class="rail-action" data-regional-link="" href="../previews/index.html?section=about"><svg aria-hidden="true" class="icon"><use href="#gd-icon-sofa"></use></svg><span>Компания</span></a>
-<a class="rail-action" data-regional-link="" href="../previews/index.html?section=offers"><svg aria-hidden="true" class="icon"><use href="#gd-icon-tag"></use></svg><span>Акции</span></a>
-<a class="rail-action" data-regional-link="" href="../previews/index.html?section=contacts"><svg aria-hidden="true" class="icon"><use href="#gd-icon-phone"></use></svg><span>Контакты</span></a>
+<a class="rail-action" data-regional-link="" href="../about/"><svg aria-hidden="true" class="icon"><use href="#gd-icon-sofa"></use></svg><span>Компания</span></a>
+<a class="rail-action" data-regional-link="" href="../offers/"><svg aria-hidden="true" class="icon"><use href="#gd-icon-tag"></use></svg><span>Акции</span></a>
+<a class="rail-action" data-regional-link="" href="../contacts/"><svg aria-hidden="true" class="icon"><use href="#gd-icon-phone"></use></svg><span>Контакты</span></a>
 </div>
 <button class="rail-phone" data-open-phone="" type="button">
 <span class="rail-phone-content">
@@ -79,7 +79,7 @@
 </nav>
 <header class="header">
 <div class="masthead">
-<a aria-label="Граф Диванов — главная" class="brand header-brand" data-home-link="" href="../index.html#top">
+<a aria-label="Граф Диванов — главная" class="brand header-brand" data-home-link="" href="../#top">
 <img alt="" height="64" src="../assets/favicon.png" width="64"/>
 <span><strong>Граф Диванов</strong><small>Мебельная фабрика</small></span>
 </a>
@@ -108,14 +108,14 @@
 </div>
 <nav aria-label="Основное меню" class="navigation">
 <div class="shell nav-inner">
-<a data-home-link="" href="../index.html#top">Главная</a>
+<a data-home-link="" href="../#top">Главная</a>
 <button aria-haspopup="dialog" data-open-services="" type="button">Услуги<svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg></button>
-<a aria-label="Выполненные работы, более 4600" data-regional-link="" href="../previews/index.html?section=portfolio"><span>Выполненные работы</span><span aria-hidden="true" class="nav-work-count">4600+</span></a>
-<a data-regional-link="" href="../previews/index.html?section=fabrics">Ткани</a>
-<a data-regional-link="" href="../previews/index.html?section=about">О компании</a>
-<a data-regional-link="" href="./index.html">Новости</a>
-<a data-regional-link="" href="../previews/index.html?section=offers">Акции</a>
-<a data-regional-link="" href="../previews/index.html?section=contacts">Контакты</a>
+<a aria-label="Выполненные работы, более 4600" data-regional-link="" href="../portfolio/"><span>Выполненные работы</span><span aria-hidden="true" class="nav-work-count">4600+</span></a>
+<a data-regional-link="" href="../fabrics/">Ткани</a>
+<a data-regional-link="" href="../about/">О компании</a>
+<a data-regional-link="" href="./">Новости</a>
+<a data-regional-link="" href="../offers/">Акции</a>
+<a data-regional-link="" href="../contacts/">Контакты</a>
 </div>
 </nav>
 </header>
@@ -133,16 +133,16 @@
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-list"></use></svg><span>Услуги</span>
 <svg aria-hidden="true" class="icon site-menu-arrow"><use href="#gd-icon-arrow-right"></use></svg>
 </button>
-<a data-regional-link="" href="../previews/index.html?section=portfolio">
+<a data-regional-link="" href="../portfolio/">
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-sofa"></use></svg><span>Выполненные работы</span>
 <svg aria-hidden="true" class="icon site-menu-arrow"><use href="#gd-icon-arrow-right"></use></svg>
 </a>
 </div>
-<a data-regional-link="" href="../previews/index.html?section=offers">Акции</a>
-<a data-regional-link="" href="../previews/index.html?section=fabrics">Ткани</a>
-<a data-regional-link="" href="../previews/index.html?section=about">О компании</a>
-<a data-regional-link="" href="./index.html">Новости и советы</a>
-<a data-regional-link="" href="../previews/index.html?section=contacts">Контакты</a>
+<a data-regional-link="" href="../offers/">Акции</a>
+<a data-regional-link="" href="../fabrics/">Ткани</a>
+<a data-regional-link="" href="../about/">О компании</a>
+<a data-regional-link="" href="./">Новости и советы</a>
+<a data-regional-link="" href="../contacts/">Контакты</a>
 </nav>
 <button class="button button-gold site-menu-cta" data-lead="consult" type="button">Заказать звонок</button>
 <div class="site-menu-contacts">
@@ -167,7 +167,7 @@
 <section aria-labelledby="overview-title" class="overview-banner" style="--overview-photo: url('../assets/overview-news.webp')">
 <div class="shell overview-intro">
 <nav aria-label="Хлебные крошки" class="overview-breadcrumbs">
-<a data-home-link="" href="../index.html">Главная</a>
+<a data-home-link="" href="../">Главная</a>
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg>
 <span aria-current="page">Новости и советы</span>
 </nav>
@@ -182,7 +182,7 @@
 <h2 id="blog-title">Новости и советы</h2>
 <p class="section-subtitle">Как выбрать обивку, разобраться в ремонте и ухаживать за мебелью.</p>
 </div>
-<a class="button button-outline" data-regional-link="" href="./index.html">Все статьи</a>
+<a class="button button-outline" data-regional-link="" href="./">Все статьи</a>
 </div>
 <div class="blog-grid">
 <article>
@@ -264,16 +264,16 @@
 <footer class="footer wine-image-backdrop" id="footer">
 <div class="shell footer-inner">
 <div>
-<a class="brand" data-home-link="" href="../index.html#top"><img alt="" height="44" src="../assets/mark.webp" width="70"/><span><strong>Граф Диванов</strong><small>Мебельная фабрика</small></span></a>
+<a class="brand" data-home-link="" href="../#top"><img alt="" height="44" src="../assets/mark.webp" width="70"/><span><strong>Граф Диванов</strong><small>Мебельная фабрика</small></span></a>
 <p class="footer-registration">ИП Иванов Иван Иванович<br/>ИНН 000000000000</p>
 <nav aria-label="Меню в подвале" class="footer-links">
 <button aria-haspopup="dialog" data-open-services="" type="button">Услуги</button>
-<a data-home-link="" href="../index.html#portfolio">Выполненные работы</a>
-<a data-home-link="" href="../index.html#fabrics">Ткани</a>
-<a data-home-link="" href="../index.html#about">О компании</a>
-<a data-regional-link="" href="./index.html">Новости</a>
-<a data-home-link="" href="../index.html#offers">Акции</a>
-<a href="#contacts">Контакты</a>
+<a data-regional-link="" href="../portfolio/">Выполненные работы</a>
+<a data-regional-link="" href="../fabrics/">Ткани</a>
+<a data-regional-link="" href="../about/">О компании</a>
+<a data-regional-link="" href="./">Новости</a>
+<a data-regional-link="" href="../offers/">Акции</a>
+<a data-regional-link="" href="../contacts/">Контакты</a>
 </nav>
 </div>
 <div class="footer-column">
@@ -342,7 +342,7 @@
 <button aria-label="Закрыть" autofocus="" class="close-button" data-close="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-close"></use></svg></button>
 <div class="services-dialog-heading">
 <h2 id="services-dialog-title">Все услуги фабрики «Граф Диванов»</h2>
-<a class="services-overview-link underlined" data-regional-link="" href="../services/index.html">Перейти ко всем услугам</a>
+<a class="services-overview-link underlined" data-regional-link="" href="../service/">Перейти ко всем услугам</a>
 </div>
 <label class="services-search">
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-search"></use></svg>
@@ -364,7 +364,7 @@
 <div class="services-list">
 <div class="services-groups">
 <section aria-labelledby="catalog-sofas-title" id="catalog-sofas">
-<h3 id="catalog-sofas-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../assets/service-sofa-phone.webp" width="44"/><a class="services-category-link" data-service-page="" href="../services/peretyazhka-divanov.html">Перетяжка диванов</a></h3>
+<h3 id="catalog-sofas-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../assets/service-sofa-phone.webp" width="44"/><a class="services-category-link" data-service-page="" href="../service/peretyazhka-divanov.html">Перетяжка диванов</a></h3>
 <ul>
 <li><a data-catalog-item="" data-search="перетяжка дивана из кожи кожа" href="#">Перетяжка кожаного дивана</a></li>
 <li><a data-catalog-item="" data-search="перетяжка дивана из велюра велюр" href="#">Перетяжка дивана велюром</a></li>
@@ -486,7 +486,7 @@
 <input aria-controls="city-options" aria-label="Поиск города" autocomplete="off" placeholder="Найти город…" spellcheck="false" type="search"/>
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-search"></use></svg>
 </label>
-<div class="city-options" id="city-options"><a aria-current="true" href="./index.html">Москва</a><a href="../cities/shelkovo/articles/index.html">Щёлково</a><a href="../cities/pushkino/articles/index.html">Пушкино</a><a href="../cities/mytishchi/articles/index.html">Мытищи</a><a href="../cities/sergiev-posad/articles/index.html">Сергиев Посад</a></div>
+<div class="city-options" id="city-options"><a aria-current="true" href="./">Москва</a><a href="../cities/shelkovo/articles/">Щёлково</a><a href="../cities/pushkino/articles/">Пушкино</a><a href="../cities/mytishchi/articles/">Мытищи</a><a href="../cities/sergiev-posad/articles/">Сергиев Посад</a></div>
 <p class="city-search-status" role="status"></p>
 </dialog>
 <template data-designer-description="Договоримся о выезде в Москве. Привезём образцы тканей и кожи." id="lead-dialog-template">

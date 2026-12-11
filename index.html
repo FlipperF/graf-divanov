@@ -11,7 +11,7 @@
 <link href="styles.css?v=shared-header" rel="stylesheet"/>
 <link href="sections.css?v=news-placeholders" rel="stylesheet"/>
 <script defer="" src="forms.js?v=lead-message"></script>
-<script defer="" src="main.js?v=news-placeholders"></script>
+<script defer="" src="main.js?v=section-routes"></script>
 <script defer="" src="seo-copy.js?v=collapse-scroll"></script>
 <script defer="" src="process.js?v=process-swipe"></script>
 <script defer="" src="reviews.js?v=mobile-counter"></script>
@@ -65,9 +65,9 @@
 <a aria-label="Граф Диванов — главная" class="rail-logo" data-home-link="" href="#top"><img alt="" height="44" src="assets/mark.webp" width="70"/></a>
 <div class="rail-items">
 <button aria-haspopup="dialog" class="rail-action rail-action-primary" data-open-services="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-list"></use></svg><span>Услуги</span></button>
-<a class="rail-action" data-regional-link="" href="previews/index.html?section=about"><svg aria-hidden="true" class="icon"><use href="#gd-icon-sofa"></use></svg><span>Компания</span></a>
-<a class="rail-action" data-regional-link="" href="previews/index.html?section=offers"><svg aria-hidden="true" class="icon"><use href="#gd-icon-tag"></use></svg><span>Акции</span></a>
-<a class="rail-action" data-regional-link="" href="previews/index.html?section=contacts"><svg aria-hidden="true" class="icon"><use href="#gd-icon-phone"></use></svg><span>Контакты</span></a>
+<a class="rail-action" data-regional-link="" href="about/"><svg aria-hidden="true" class="icon"><use href="#gd-icon-sofa"></use></svg><span>Компания</span></a>
+<a class="rail-action" data-regional-link="" href="offers/"><svg aria-hidden="true" class="icon"><use href="#gd-icon-tag"></use></svg><span>Акции</span></a>
+<a class="rail-action" data-regional-link="" href="contacts/"><svg aria-hidden="true" class="icon"><use href="#gd-icon-phone"></use></svg><span>Контакты</span></a>
 </div>
 <button class="rail-phone" data-open-phone="" type="button">
 <span class="rail-phone-content">
@@ -114,12 +114,12 @@
 <div class="shell nav-inner">
 <a aria-current="page" data-home-link="" href="#top">Главная</a>
 <button aria-haspopup="dialog" data-open-services="" type="button">Услуги<svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg></button>
-<a aria-label="Выполненные работы, более 4600" data-regional-link="" href="previews/index.html?section=portfolio"><span>Выполненные работы</span><span aria-hidden="true" class="nav-work-count">4600+</span></a>
-<a data-regional-link="" href="previews/index.html?section=fabrics">Ткани</a>
-<a data-regional-link="" href="previews/index.html?section=about">О компании</a>
-<a data-regional-link="" href="articles/index.html">Новости</a>
-<a data-regional-link="" href="previews/index.html?section=offers">Акции</a>
-<a data-regional-link="" href="previews/index.html?section=contacts">Контакты</a>
+<a aria-label="Выполненные работы, более 4600" data-regional-link="" href="portfolio/"><span>Выполненные работы</span><span aria-hidden="true" class="nav-work-count">4600+</span></a>
+<a data-regional-link="" href="fabrics/">Ткани</a>
+<a data-regional-link="" href="about/">О компании</a>
+<a data-regional-link="" href="articles/">Новости</a>
+<a data-regional-link="" href="offers/">Акции</a>
+<a data-regional-link="" href="contacts/">Контакты</a>
 </div>
 </nav>
 </header>
@@ -137,16 +137,16 @@
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-list"></use></svg><span>Услуги</span>
 <svg aria-hidden="true" class="icon site-menu-arrow"><use href="#gd-icon-arrow-right"></use></svg>
 </button>
-<a data-regional-link="" href="previews/index.html?section=portfolio">
+<a data-regional-link="" href="portfolio/">
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-sofa"></use></svg><span>Выполненные работы</span>
 <svg aria-hidden="true" class="icon site-menu-arrow"><use href="#gd-icon-arrow-right"></use></svg>
 </a>
 </div>
-<a data-regional-link="" href="previews/index.html?section=offers">Акции</a>
-<a data-regional-link="" href="previews/index.html?section=fabrics">Ткани</a>
-<a data-regional-link="" href="previews/index.html?section=about">О компании</a>
-<a data-regional-link="" href="articles/index.html">Новости и советы</a>
-<a data-regional-link="" href="previews/index.html?section=contacts">Контакты</a>
+<a data-regional-link="" href="offers/">Акции</a>
+<a data-regional-link="" href="fabrics/">Ткани</a>
+<a data-regional-link="" href="about/">О компании</a>
+<a data-regional-link="" href="articles/">Новости и советы</a>
+<a data-regional-link="" href="contacts/">Контакты</a>
 </nav>
 <button class="button button-gold site-menu-cta" data-lead="consult" type="button">Заказать звонок</button>
 <div class="site-menu-contacts">
@@ -211,7 +211,7 @@
 <div class="service-card-copy">
 <h3 id="service-sofa">Перетяжка диванов</h3>
 <p>Прямые, угловые и модульные диваны. Меняем обивку сидений, спинки и подлокотников.</p>
-<a aria-labelledby="details-sofa service-sofa" class="button button-gold" data-service-page="" href="services/peretyazhka-divanov.html" id="details-sofa">Подробнее</a>
+<a aria-labelledby="details-sofa service-sofa" class="button button-gold" data-service-page="" href="service/peretyazhka-divanov.html" id="details-sofa">Подробнее</a>
 </div>
 </article>
 <article class="service-card">
@@ -219,7 +219,7 @@
 <div class="service-card-copy">
 <h3 id="service-chair">Перетяжка кресел</h3>
 <p>Перетягиваем домашние и офисные кресла. При необходимости меняем наполнитель.</p>
-<a aria-labelledby="details-chair service-chair" class="button button-gold" data-service-page="" href="services/peretyazhka-kresel.html" id="details-chair">Подробнее</a>
+<a aria-labelledby="details-chair service-chair" class="button button-gold" data-service-page="" href="service/peretyazhka-kresel.html" id="details-chair">Подробнее</a>
 </div>
 </article>
 <article class="service-card" style="--service-photo-position: 50% 55%;">
@@ -227,7 +227,7 @@
 <div class="service-card-copy">
 <h3 id="service-bed">Кровати и изголовья</h3>
 <p>Обновляем мягкое изголовье и боковины кровати. Подбираем ткань под интерьер.</p>
-<a aria-labelledby="details-bed service-bed" class="button button-gold" data-service-page="" href="services/peretyazhka-krovatey.html" id="details-bed">Подробнее</a>
+<a aria-labelledby="details-bed service-bed" class="button button-gold" data-service-page="" href="service/peretyazhka-krovatey.html" id="details-bed">Подробнее</a>
 </div>
 </article>
 <article class="service-card">
@@ -235,7 +235,7 @@
 <div class="service-card-copy">
 <h3 id="service-dining">Перетяжка стульев</h3>
 <p>Меняем обивку сидений и спинок у отдельных стульев и целых комплектов.</p>
-<a aria-labelledby="details-dining service-dining" class="button button-gold" data-service-page="" href="services/peretyazhka-stulev.html" id="details-dining">Подробнее</a>
+<a aria-labelledby="details-dining service-dining" class="button button-gold" data-service-page="" href="service/peretyazhka-stulev.html" id="details-dining">Подробнее</a>
 </div>
 </article>
 <article class="service-card">
@@ -243,7 +243,7 @@
 <div class="service-card-copy">
 <h3 id="service-kitchen-nook">Перетяжка кухонных уголков</h3>
 <p>Обновляем обивку сидений и спинок. Заменяем наполнитель, если сиденья просели.</p>
-<a aria-labelledby="details-kitchen-nook service-kitchen-nook" class="button button-gold" data-service-page="" href="services/peretyazhka-kuhonnyh-ugolkov.html" id="details-kitchen-nook">Подробнее</a>
+<a aria-labelledby="details-kitchen-nook service-kitchen-nook" class="button button-gold" data-service-page="" href="service/peretyazhka-kuhonnyh-ugolkov.html" id="details-kitchen-nook">Подробнее</a>
 </div>
 </article>
 <article class="service-card">
@@ -251,7 +251,7 @@
 <div class="service-card-copy">
 <h3 id="service-business">Перетяжка мебели для бизнеса</h3>
 <p>Обновляем диваны, кресла и стулья в офисах, кафе и зонах ожидания.</p>
-<a aria-labelledby="details-business service-business" class="button button-gold" data-service-page="" href="services/peretyazhka-mebeli-dlya-biznesa.html" id="details-business">Подробнее</a>
+<a aria-labelledby="details-business service-business" class="button button-gold" data-service-page="" href="service/peretyazhka-mebeli-dlya-biznesa.html" id="details-business">Подробнее</a>
 </div>
 </article>
 <article class="service-card" style="--service-photo-position: 79% 74%;">
@@ -259,7 +259,7 @@
 <div class="service-card-copy">
 <h3 id="service-8-marta">Перетяжка мебели фабрики «8 Марта»</h3>
 <p>Меняем обивку диванов и кресел, проверяем наполнитель.</p>
-<a aria-labelledby="details-8-marta service-8-marta" class="button button-gold" data-service-page="" href="services/peretyazhka-mebeli-8-marta.html" id="details-8-marta">Подробнее</a>
+<a aria-labelledby="details-8-marta service-8-marta" class="button button-gold" data-service-page="" href="service/peretyazhka-mebeli-8-marta.html" id="details-8-marta">Подробнее</a>
 </div>
 </article>
 <article class="service-card">
@@ -267,7 +267,7 @@
 <div class="service-card-copy">
 <h3 id="service-wood">Реставрация деревянной мебели</h3>
 <p>Восстанавливаем поверхность и отделку столов, комодов и другой деревянной мебели.</p>
-<a aria-labelledby="details-wood service-wood" class="button button-gold" data-service-page="" href="services/restavratsiya-derevyannoy-mebeli.html" id="details-wood">Подробнее</a>
+<a aria-labelledby="details-wood service-wood" class="button button-gold" data-service-page="" href="service/restavratsiya-derevyannoy-mebeli.html" id="details-wood">Подробнее</a>
 </div>
 </article>
 </div>
@@ -389,7 +389,7 @@
 <dl class="project-details">
 <div>
 <dt>Тип ткани</dt>
-<dd><a class="project-fabric-link" data-regional-link="" href="materials/velour/index.html"><img alt="" height="46" loading="lazy" src="assets/quiz-fabric-velour.webp" width="46"/><span>Велюр двух оттенков</span></a></dd>
+<dd><a class="project-fabric-link" data-regional-link="" href="materials/velour/"><img alt="" height="46" loading="lazy" src="assets/quiz-fabric-velour.webp" width="46"/><span>Велюр двух оттенков</span></a></dd>
 </div>
 <div><dt>Работы</dt><dd>Перетяжка сидений, спинки и подлокотников</dd></div>
 </dl>
@@ -417,7 +417,7 @@
 <dl class="project-details">
 <div>
 <dt>Тип ткани</dt>
-<dd><a class="project-fabric-link" data-regional-link="" href="materials/matting/index.html"><img alt="" height="46" loading="lazy" src="assets/quiz-fabric-matting.webp" width="46"/><span>Рогожка</span></a></dd>
+<dd><a class="project-fabric-link" data-regional-link="" href="materials/matting/"><img alt="" height="46" loading="lazy" src="assets/quiz-fabric-matting.webp" width="46"/><span>Рогожка</span></a></dd>
 </div>
 <div><dt>Работы</dt><dd>Перетяжка сиденья и спинки</dd></div>
 </dl>
@@ -445,7 +445,7 @@
 <dl class="project-details">
 <div>
 <dt>Тип ткани</dt>
-<dd><a class="project-fabric-link" data-regional-link="" href="materials/chenille/index.html"><img alt="" height="46" loading="lazy" src="assets/quiz-fabric-chenille.webp" width="46"/><span>Шенилл</span></a></dd>
+<dd><a class="project-fabric-link" data-regional-link="" href="materials/chenille/"><img alt="" height="46" loading="lazy" src="assets/quiz-fabric-chenille.webp" width="46"/><span>Шенилл</span></a></dd>
 </div>
 <div><dt>Работы</dt><dd>Замена обивки на всех панелях изголовья</dd></div>
 </dl>
@@ -806,7 +806,7 @@
 <h2 id="blog-title">Новости и советы</h2>
 <p class="section-subtitle">Как выбрать обивку, разобраться в ремонте и ухаживать за мебелью.</p>
 </div>
-<a class="button button-outline" data-regional-link="" href="articles/index.html">Все статьи</a>
+<a class="button button-outline" data-regional-link="" href="articles/">Все статьи</a>
 </div>
 <div class="blog-grid">
 <article>
@@ -927,12 +927,12 @@
 <p class="footer-registration">ИП Иванов Иван Иванович<br/>ИНН 000000000000</p>
 <nav aria-label="Меню в подвале" class="footer-links">
 <button aria-haspopup="dialog" data-open-services="" type="button">Услуги</button>
-<a data-home-link="" href="#portfolio">Выполненные работы</a>
-<a data-home-link="" href="#fabrics">Ткани</a>
-<a data-home-link="" href="#about">О компании</a>
-<a data-regional-link="" href="articles/index.html">Новости</a>
-<a data-home-link="" href="#offers">Акции</a>
-<a href="#contacts">Контакты</a>
+<a data-regional-link="" href="portfolio/">Выполненные работы</a>
+<a data-regional-link="" href="fabrics/">Ткани</a>
+<a data-regional-link="" href="about/">О компании</a>
+<a data-regional-link="" href="articles/">Новости</a>
+<a data-regional-link="" href="offers/">Акции</a>
+<a data-regional-link="" href="contacts/">Контакты</a>
 </nav>
 </div>
 <div class="footer-column">
@@ -1008,7 +1008,7 @@
 <button aria-label="Закрыть" autofocus="" class="close-button" data-close="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-close"></use></svg></button>
 <div class="services-dialog-heading">
 <h2 id="services-dialog-title">Все услуги фабрики «Граф Диванов»</h2>
-<a class="services-overview-link underlined" data-regional-link="" href="services/index.html">Перейти ко всем услугам</a>
+<a class="services-overview-link underlined" data-regional-link="" href="service/">Перейти ко всем услугам</a>
 </div>
 <label class="services-search">
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-search"></use></svg>
@@ -1030,7 +1030,7 @@
 <div class="services-list">
 <div class="services-groups">
 <section aria-labelledby="catalog-sofas-title" id="catalog-sofas">
-<h3 id="catalog-sofas-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="assets/service-sofa-phone.webp" width="44"/><a class="services-category-link" data-service-page="" href="services/peretyazhka-divanov.html">Перетяжка диванов</a></h3>
+<h3 id="catalog-sofas-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="assets/service-sofa-phone.webp" width="44"/><a class="services-category-link" data-service-page="" href="service/peretyazhka-divanov.html">Перетяжка диванов</a></h3>
 <ul>
 <li><a data-catalog-item="" data-search="перетяжка дивана из кожи кожа" href="#">Перетяжка кожаного дивана</a></li>
 <li><a data-catalog-item="" data-search="перетяжка дивана из велюра велюр" href="#">Перетяжка дивана велюром</a></li>
@@ -1152,7 +1152,7 @@
 <input aria-controls="city-options" aria-label="Поиск города" autocomplete="off" placeholder="Найти город…" spellcheck="false" type="search"/>
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-search"></use></svg>
 </label>
-<div class="city-options" id="city-options"><a aria-current="true" href="./index.html">Москва</a><a href="cities/shelkovo/index.html">Щёлково</a><a href="cities/pushkino/index.html">Пушкино</a><a href="cities/mytishchi/index.html">Мытищи</a><a href="cities/sergiev-posad/index.html">Сергиев Посад</a></div>
+<div class="city-options" id="city-options"><a aria-current="true" href="./">Москва</a><a href="cities/shelkovo/">Щёлково</a><a href="cities/pushkino/">Пушкино</a><a href="cities/mytishchi/">Мытищи</a><a href="cities/sergiev-posad/">Сергиев Посад</a></div>
 <p class="city-search-status" role="status"></p>
 </dialog>
 <template data-designer-description="Договоримся о выезде в Москве. Привезём образцы тканей и кожи." id="lead-dialog-template">

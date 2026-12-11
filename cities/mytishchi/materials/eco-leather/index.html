@@ -10,7 +10,7 @@
 <link href="../../../../styles.css?v=shared-header" rel="stylesheet"/>
 <link href="../../../../sections.css?v=form-copy" rel="stylesheet"/>
 <script defer="" src="../../../../forms.js?v=lead-message"></script>
-<script defer="" src="../../../../main.js?v=catalog-links"></script>
+<script defer="" src="../../../../main.js?v=section-routes"></script>
 </head>
 <body class="service-page">
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" data-icon-sprite>
@@ -57,8 +57,8 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="service-page-header">
 <div class="shell">
-<a aria-label="Граф Диванов — главная" class="brand" data-home-link="" href="../../index.html"><img alt="" height="44" src="../../../../assets/mark.webp" width="70"/><span><strong>Граф Диванов</strong><small>Мебельная фабрика</small></span></a>
-<a class="underlined link-with-icon" data-home-link="" href="../../index.html#fabrics"><svg aria-hidden="true" class="icon"><use href="#gd-icon-arrow-left"></use></svg><span>Все материалы</span></a>
+<a aria-label="Граф Диванов — главная" class="brand" data-home-link="" href="../../"><img alt="" height="44" src="../../../../assets/mark.webp" width="70"/><span><strong>Граф Диванов</strong><small>Мебельная фабрика</small></span></a>
+<a class="underlined link-with-icon" data-home-link="" href="../../#fabrics"><svg aria-hidden="true" class="icon"><use href="#gd-icon-arrow-left"></use></svg><span>Все материалы</span></a>
 </div>
 </header>
 <main id="main">
@@ -137,16 +137,16 @@
 <footer class="footer wine-image-backdrop" id="footer">
 <div class="shell footer-inner">
 <div>
-<a class="brand" data-home-link="" href="../../index.html#top"><img alt="" height="44" src="../../../../assets/mark.webp" width="70"/><span><strong>Граф Диванов</strong><small>Мебельная фабрика</small></span></a>
+<a class="brand" data-home-link="" href="../../#top"><img alt="" height="44" src="../../../../assets/mark.webp" width="70"/><span><strong>Граф Диванов</strong><small>Мебельная фабрика</small></span></a>
 <p class="footer-registration">ИП Иванов Иван Иванович<br/>ИНН 000000000000</p>
 <nav aria-label="Меню в подвале" class="footer-links">
 <button aria-haspopup="dialog" data-open-services="" type="button">Услуги</button>
-<a data-home-link="" href="../../index.html#portfolio">Выполненные работы</a>
-<a data-home-link="" href="../../index.html#fabrics">Ткани</a>
-<a data-home-link="" href="../../index.html#about">О компании</a>
-<a data-regional-link="" href="../../articles/index.html">Новости</a>
-<a data-home-link="" href="../../index.html#offers">Акции</a>
-<a href="#contacts">Контакты</a>
+<a data-regional-link="" href="../../portfolio/">Выполненные работы</a>
+<a data-regional-link="" href="../../fabrics/">Ткани</a>
+<a data-regional-link="" href="../../about/">О компании</a>
+<a data-regional-link="" href="../../articles/">Новости</a>
+<a data-regional-link="" href="../../offers/">Акции</a>
+<a data-regional-link="" href="../../contacts/">Контакты</a>
 </nav>
 </div>
 <div class="footer-column">
@@ -215,7 +215,7 @@
 <button aria-label="Закрыть" autofocus="" class="close-button" data-close="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-close"></use></svg></button>
 <div class="services-dialog-heading">
 <h2 id="services-dialog-title">Все услуги фабрики «Граф Диванов»</h2>
-<a class="services-overview-link underlined" data-regional-link="" href="../../services/index.html">Перейти ко всем услугам</a>
+<a class="services-overview-link underlined" data-regional-link="" href="../../service/">Перейти ко всем услугам</a>
 </div>
 <label class="services-search">
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-search"></use></svg>
@@ -237,7 +237,7 @@
 <div class="services-list">
 <div class="services-groups">
 <section aria-labelledby="catalog-sofas-title" id="catalog-sofas">
-<h3 id="catalog-sofas-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../../../../assets/service-sofa-phone.webp" width="44"/><a class="services-category-link" data-service-page="" href="../../services/peretyazhka-divanov.html">Перетяжка диванов</a></h3>
+<h3 id="catalog-sofas-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../../../../assets/service-sofa-phone.webp" width="44"/><a class="services-category-link" data-service-page="" href="../../service/peretyazhka-divanov.html">Перетяжка диванов</a></h3>
 <ul>
 <li><a data-catalog-item="" data-search="перетяжка дивана из кожи кожа" href="#">Перетяжка кожаного дивана</a></li>
 <li><a data-catalog-item="" data-search="перетяжка дивана из велюра велюр" href="#">Перетяжка дивана велюром</a></li>
@@ -359,7 +359,7 @@
 <input aria-controls="city-options" aria-label="Поиск города" autocomplete="off" placeholder="Найти город…" spellcheck="false" type="search"/>
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-search"></use></svg>
 </label>
-<div class="city-options" id="city-options"><a href="../../../../materials/eco-leather/index.html">Москва</a><a href="../../../shelkovo/materials/eco-leather/index.html">Щёлково</a><a href="../../../pushkino/materials/eco-leather/index.html">Пушкино</a><a aria-current="true" href="./index.html">Мытищи</a><a href="../../../sergiev-posad/materials/eco-leather/index.html">Сергиев Посад</a></div>
+<div class="city-options" id="city-options"><a href="../../../../materials/eco-leather/">Москва</a><a href="../../../shelkovo/materials/eco-leather/">Щёлково</a><a href="../../../pushkino/materials/eco-leather/">Пушкино</a><a aria-current="true" href="./">Мытищи</a><a href="../../../sergiev-posad/materials/eco-leather/">Сергиев Посад</a></div>
 <p class="city-search-status" role="status"></p>
 </dialog>
 <template data-designer-description="Договоримся о выезде в Мытищах. Привезём образцы тканей и кожи." id="lead-dialog-template">
