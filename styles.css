@@ -20,6 +20,7 @@
   --side-width: clamp(82px, 6.7vw, 128px);
   --site-header-height: clamp(62px, 5vw, 76px);
   --gutter: clamp(18px, 4.35vw, 88px);
+  --section-padding: clamp(56px, 6.3vw, 112px);
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-sheen: cubic-bezier(.38, 0, .62, 1);
   --press-duration: 140ms;
@@ -55,7 +56,6 @@ h3 { color: var(--ink); font-size: clamp(1.22rem, 1.75vw, 1.85rem); line-height:
 p { max-width: 66ch; }
 .shell { width: min(100% - var(--gutter) * 2, 1720px); margin-inline: auto; }
 .section {
-  --section-padding: clamp(56px, 6.3vw, 112px);
   padding-block: calc(var(--section-padding) * var(--section-start-scale, 1))
     calc(var(--section-padding) * var(--section-end-scale, 1));
 }
@@ -606,6 +606,10 @@ input::placeholder { color: #77685e; }
   .nav-inner .icon { width: 14px; height: 14px; color: var(--gold); }
   .nav-inner :is(a, button):hover { color: var(--gold); }
   .nav-work-count { padding: 3px 6px; border-radius: 3px; background: var(--gold); color: var(--deep-wine); font-size: .76em; font-weight: 750; }
+  .nav-inner :is(a, button)[aria-current]:not([data-home-link]) { position: relative; isolation: isolate; color: var(--deep-wine); }
+  .nav-inner [aria-current]:not([data-home-link])::before { position: absolute; z-index: -1; inset: 0 clamp(-20px, -1.15vw, -8px); background: var(--gold); content: ""; }
+  .nav-inner [aria-current] .icon { color: currentColor; }
+  .nav-inner [aria-current] .nav-work-count { background: var(--deep-wine); color: var(--gold); }
 }
 @media (960px < width <= 1270px) {
   .masthead { grid-template-columns: auto auto minmax(0, 1fr) auto auto; column-gap: clamp(8px, calc(1.3vw - 4.5px), 12px); }

@@ -5,14 +5,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#491823" name="theme-color"/>
-<meta content="Услуги фабрики «Граф Диванов» в Москве. Перетяжка и ремонт диванов, кресел, кроватей и стульев." name="description"/>
-<title>Услуги по перетяжке и ремонту мебели в Москве — Граф Диванов</title>
+<title>Перетяжка и ремонт мебели в Москве — услуги</title>
+<meta name="description" content="Услуги по перетяжке и ремонту мебели в Москве. Выберите перетяжку дивана, кресла, стула или кровати, ремонт мягкой мебели или реставрацию дерева.">
+<meta name="keywords" content="перетяжка и ремонт мебели в Москве, услуги по перетяжке мебели, реставрация мебели">
 <link href="../assets/favicon.png" rel="icon" sizes="64x64" type="image/png"/>
-<link href="../styles.css?v=shared-header" rel="stylesheet"/>
-<link href="../sections.css?v=form-copy" rel="stylesheet"/>
+<link href="../styles.css?v=active-navigation" rel="stylesheet"/>
+<link href="../sections.css?v=fabric-labels" rel="stylesheet"/>
 <link href="../overview.css?v=banner-images" rel="stylesheet"/>
 <script defer="" src="../forms.js?v=lead-message"></script>
 <script defer="" src="../main.js?v=section-routes"></script>
+<link href="landing.css?v=price-accordion" rel="stylesheet"/>
+<script defer src="price-accordion.js"></script>
+<script defer src="../portfolio.js?v=shared"></script>
+<script defer src="../seo-copy.js?v=collapse-scroll"></script>
 </head>
 <body class="home-page overview-page" id="top">
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" data-icon-sprite>
@@ -109,7 +114,7 @@
 <nav aria-label="Основное меню" class="navigation">
 <div class="shell nav-inner">
 <a data-home-link="" href="../#top">Главная</a>
-<button aria-haspopup="dialog" data-open-services="" type="button">Услуги<svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg></button>
+<button aria-haspopup="dialog" data-open-services="" type="button" aria-current="true">Услуги<svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg></button>
 <a aria-label="Выполненные работы, более 4600" data-regional-link="" href="../portfolio/"><span>Выполненные работы</span><span aria-hidden="true" class="nav-work-count">4600+</span></a>
 <a data-regional-link="" href="../fabrics/">Ткани</a>
 <a data-regional-link="" href="../about/">О компании</a>
@@ -163,7 +168,7 @@
 </a>
 </div>
 </dialog>
-<main id="main">
+<main class="service-overview-main" id="main">
 <section aria-labelledby="overview-title" class="overview-banner">
 <img class="overview-photo" src="../assets/overview-services.webp" alt="" fetchpriority="high" decoding="async">
 <div class="shell overview-intro">
@@ -176,7 +181,374 @@
 <p>Перетягиваем и ремонтируем диваны, кресла, кровати и стулья.</p>
 </div>
 </section>
-<div class="overview-content"></div>
+<section aria-labelledby="services-title" class="service-band" data-section-tone="surface" id="services">
+<div class="shell section">
+<div class="section-heading service-heading">
+<h2 id="services-title">Услуги по перетяжке и ремонту мебели <span>в Москве</span></h2>
+<p class="section-subtitle">Меняем обивку целиком или по частям. Ремонтируем каркасы и восстанавливаем деревянную мебель.</p>
+</div>
+<div class="service-grid">
+<article class="service-card" style="--service-photo-position: 50% 82%;">
+<img alt="" height="512" loading="lazy" src="../assets/service-sofa-phone.webp" width="512"/>
+<div class="service-card-copy">
+<h3 id="service-sofa">Перетяжка диванов</h3>
+<p>Прямые, угловые и модульные диваны. Меняем обивку сидений, спинки и подлокотников.</p>
+<a aria-labelledby="details-sofa service-sofa" class="button button-gold" data-service-page="" href="peretyazhka-divanov.html" id="details-sofa">Подробнее</a>
+</div>
+</article>
+<article class="service-card">
+<img alt="" height="512" loading="lazy" src="../assets/service-chair-phone.webp" width="512"/>
+<div class="service-card-copy">
+<h3 id="service-chair">Перетяжка кресел</h3>
+<p>Перетягиваем домашние и офисные кресла. При необходимости меняем наполнитель.</p>
+<a aria-labelledby="details-chair service-chair" class="button button-gold" data-service-page="" href="peretyazhka-kresel.html" id="details-chair">Подробнее</a>
+</div>
+</article>
+<article class="service-card" style="--service-photo-position: 50% 55%;">
+<img alt="" height="512" loading="lazy" src="../assets/service-bed-phone.webp" width="512"/>
+<div class="service-card-copy">
+<h3 id="service-bed">Кровати и изголовья</h3>
+<p>Обновляем мягкое изголовье и боковины кровати. Подбираем ткань под интерьер.</p>
+<a aria-labelledby="details-bed service-bed" class="button button-gold" data-service-page="" href="peretyazhka-krovatey.html" id="details-bed">Подробнее</a>
+</div>
+</article>
+<article class="service-card">
+<img alt="" height="512" loading="lazy" src="../assets/service-dining-phone.webp" width="512"/>
+<div class="service-card-copy">
+<h3 id="service-dining">Перетяжка стульев</h3>
+<p>Меняем обивку сидений и спинок у отдельных стульев и целых комплектов.</p>
+<a aria-labelledby="details-dining service-dining" class="button button-gold" data-service-page="" href="peretyazhka-stulev.html" id="details-dining">Подробнее</a>
+</div>
+</article>
+<article class="service-card">
+<img alt="" height="900" loading="lazy" src="../assets/service-kitchen-nook.webp" width="900"/>
+<div class="service-card-copy">
+<h3 id="service-kitchen-nook">Перетяжка кухонных уголков</h3>
+<p>Обновляем обивку сидений и спинок. Заменяем наполнитель, если сиденья просели.</p>
+<a aria-labelledby="details-kitchen-nook service-kitchen-nook" class="button button-gold" data-service-page="" href="peretyazhka-kuhonnyh-ugolkov.html" id="details-kitchen-nook">Подробнее</a>
+</div>
+</article>
+<article class="service-card">
+<img alt="" height="898" loading="lazy" src="../assets/project-sofa-after.webp" width="1200"/>
+<div class="service-card-copy">
+<h3 id="service-business">Перетяжка мебели для бизнеса</h3>
+<p>Обновляем диваны, кресла и стулья в офисах, кафе и зонах ожидания.</p>
+<a aria-labelledby="details-business service-business" class="button button-gold" data-service-page="" href="peretyazhka-mebeli-dlya-biznesa.html" id="details-business">Подробнее</a>
+</div>
+</article>
+<article class="service-card" style="--service-photo-position: 79% 74%;">
+<img alt="" height="1024" loading="lazy" src="../assets/hero-phone.webp" width="1536"/>
+<div class="service-card-copy">
+<h3 id="service-8-marta">Перетяжка мебели фабрики «8 Марта»</h3>
+<p>Меняем обивку диванов и кресел, проверяем наполнитель.</p>
+<a aria-labelledby="details-8-marta service-8-marta" class="button button-gold" data-service-page="" href="peretyazhka-mebeli-8-marta.html" id="details-8-marta">Подробнее</a>
+</div>
+</article>
+<article class="service-card">
+<img alt="" height="512" loading="lazy" src="../assets/service-wood-phone.webp" width="512"/>
+<div class="service-card-copy">
+<h3 id="service-wood">Реставрация деревянной мебели</h3>
+<p>Восстанавливаем поверхность и отделку столов, комодов и другой деревянной мебели.</p>
+<a aria-labelledby="details-wood service-wood" class="button button-gold" data-service-page="" href="restavratsiya-derevyannoy-mebeli.html" id="details-wood">Подробнее</a>
+</div>
+</article>
+</div>
+<div class="service-directory">
+<p>Нужна конкретная работа, например замена пружин или перетяжка подлокотников?</p>
+<button aria-haspopup="dialog" class="button button-outline" data-open-services="" type="button">Открыть справочник услуг</button>
+</div>
+</div>
+</section>
+<section class="service-problem-guide" id="service-problems" data-section-tone="surface" aria-labelledby="service-problems-title">
+  <div class="shell section reupholstery-benefits-layout">
+    <div class="section-heading">
+      <h2 id="service-problems-title">Что случилось с мебелью?</h2>
+      <p class="section-subtitle">Подскажем, какие детали мебели можно восстановить.</p>
+      <div class="service-problem-visual">
+        <img class="service-problem-photo" src="../assets/service-furniture-restoration.webp?v=workshop" width="1774" height="887" loading="lazy" decoding="async" alt="Диван, стул, мягкая прикроватная тумба и изголовье в мебельном цехе">
+      </div>
+    </div>
+    <div class="service-problem-details">
+      <ul class="reupholstery-benefits-list" role="list">
+        <li>
+          <svg class="icon icon-badge" aria-hidden="true"><use href="#gd-icon-swatches"></use></svg>
+          <div>
+            <h3>Потёрлась или порвалась обивка</h3>
+            <p>Заменим ткань или кожу на одной детали или на всей мебели.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="icon icon-badge" aria-hidden="true"><use href="#gd-icon-armchair"></use></svg>
+          <div>
+            <h3>Наполнитель потерял форму</h3>
+            <p>Восстановим форму сидений, подушек и спинок. Подберём наполнитель нужной жёсткости.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="icon icon-badge" aria-hidden="true"><use href="#gd-icon-wrench"></use></svg>
+          <div>
+            <h3>Каркас скрипит или шатается</h3>
+            <p>Проверим соединения и опоры, укрепим расшатанные крепления.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="icon icon-badge" aria-hidden="true"><use href="#gd-icon-shield-check"></use></svg>
+          <div>
+            <h3>На дереве сколы и царапины</h3>
+            <p>Восстановим повреждённые места и подберём отделку под исходный цвет.</p>
+          </div>
+        </li>
+      </ul>
+      <button class="button button-gold service-problem-cta" type="button" data-lead="consult" aria-haspopup="dialog">Получить консультацию</button>
+    </div>
+  </div>
+</section>
+<section class="sofa-prices" id="service-prices" data-section-tone="surface-soft" aria-labelledby="service-prices-title">
+  <div class="shell section">
+    <div class="section-heading">
+      <h2 id="service-prices-title">Цены на перетяжку и ремонт мебели в Москве</h2>
+      <p class="section-subtitle">В прайсе указана стоимость работы. Ткань, наполнитель и запчасти рассчитываются отдельно.</p>
+    </div>
+    <div class="service-price-groups">
+      <details class="sofa-price-panel service-price-group" name="service-price-category" open>
+        <summary><span>Перетяжка диванов</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Прямой двухместный диван</dt><dd class="sofa-price-value">от 17 900 ₽</dd></div>
+          <div><dt>Угловой диван</dt><dd class="sofa-price-value">от 28 500 ₽</dd></div>
+          <div><dt>Перетяжка одного модуля</dt><dd class="sofa-price-value">от 9 500 ₽</dd></div>
+          <div><dt>Перетяжка кожаного дивана</dt><dd class="sofa-price-value">от 17 500 ₽</dd></div>
+          <div><dt>Обивка велюром</dt><dd class="sofa-price-value">от 15 000 ₽</dd></div>
+          <div><dt>Перетяжка подлокотников</dt><dd class="sofa-price-value">от 3 000 ₽</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Перетяжка кресел</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Домашнее кресло</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Кожаное кресло</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Офисное кресло</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Кресло-кровать</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Кровати и изголовья</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Мягкое изголовье</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Двуспальная кровать</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Односпальная кровать</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Боковины и изножье</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Перетяжка стульев</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Кухонный стул</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Барный стул</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Сиденье стула</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Спинка стула</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Кухонные уголки</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Кухонный уголок целиком</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Кухонный диван</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Сиденья уголка</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Спинки уголка</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Ремонт мягкой мебели</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Замена поролона в сиденье дивана</dt><dd class="sofa-price-value">от 3 500 ₽</dd></div>
+          <div><dt>Замена пружинного блока дивана</dt><dd class="sofa-price-value">от 4 500 ₽</dd></div>
+          <div><dt>Замена механизма дивана</dt><dd class="sofa-price-value">от 2 500 ₽</dd></div>
+          <div><dt>Ремонт каркаса дивана</dt><dd class="sofa-price-value">от 3 000 ₽</dd></div>
+          <div><dt>Замена наполнителя кресла</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Реставрация деревянной мебели</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Деревянный стол</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Комод или тумба</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Восстановление покрытия</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Устранение сколов и царапин</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Мебель фабрики «8 Марта»</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Прямой диван</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Угловой диван</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Модульный диван</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Кресло</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+      <details class="sofa-price-panel service-price-group" name="service-price-category">
+        <summary><span>Перетяжка мебели для бизнеса</span><svg class="icon" aria-hidden="true"><use href="#gd-icon-chevron-down"></use></svg></summary>
+        <dl>
+          <div><dt>Стулья для кафе и ресторанов</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Диваны для офисов и приёмных</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Банкетки для зон ожидания</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+          <div><dt>Комплекты мебели для гостиниц</dt><dd class="sofa-price-value service-price-request">По расчёту</dd></div>
+        </dl>
+      </details>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="portfolio-title" class="portfolio-band" data-section-tone="surface" id="portfolio">
+<div class="shell section">
+<div class="section-heading section-heading--with-link">
+<div>
+<div class="portfolio-heading">
+<h2 id="portfolio-title">Что меняется после перетяжки</h2>
+</div>
+<p class="section-subtitle">Посмотрите на диван, кресло и изголовье после перетяжки. Вид до работ воссоздан.</p>
+</div>
+<a class="button button-outline portfolio-all" href="../portfolio/">
+<span>Посмотреть все работы</span><svg aria-hidden="true" class="icon"><use href="#gd-icon-arrow-right"></use></svg>
+</a>
+</div>
+<div aria-label="Примеры работ" class="project-switch" role="group">
+<button aria-controls="project-sofa" aria-pressed="true" type="button">Угловой диван</button>
+<button aria-controls="project-chair" aria-pressed="false" type="button">Домашнее кресло</button>
+<button aria-controls="project-bed" aria-pressed="false" type="button">Мягкое изголовье</button>
+</div>
+<div aria-hidden="true" class="project-switch-guide" hidden="">
+<div class="project-switch-track"><span></span></div>
+<svg aria-hidden="true" class="icon"><use href="#gd-icon-swipe"></use></svg>
+</div>
+<div class="project-gallery">
+<article class="project" id="project-sofa">
+<div class="project-media">
+<div class="comparison" style="--split: 48%">
+<img alt="Угловой диван после перетяжки, фото фабрики с Авито" height="898" loading="lazy" src="../assets/project-sofa-after.webp" width="1200"/>
+<img alt="Воссозданный вид углового дивана до перетяжки" class="comparison-before" height="898" loading="lazy" src="../assets/project-sofa-before.webp" width="1200"/>
+<span class="side-label side-before">До</span><span class="side-label side-after">После</span>
+<span aria-hidden="true" class="comparison-divider"><span><svg class="icon"><use href="#gd-icon-compare"></use></svg></span></span>
+<input aria-label="Сравнить угловой диван до и после" max="100" min="0" type="range" value="48"/>
+</div>
+<div aria-label="Фотографии проекта" class="project-thumbnails" role="group">
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: общий вид" class="project-thumbnail" data-project-image="Угловой диван после перетяжки, фото фабрики с Авито" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/project-sofa-after.webp" width="120"/></button>
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: вид сбоку" class="project-thumbnail" data-project-image="Вид сбоку" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/project-sofa-side.webp" width="120"/></button>
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: крупный план" class="project-thumbnail" data-project-image="Сиденья и правый подлокотник крупным планом" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/project-sofa-detail.webp" width="120"/></button>
+</div>
+</div>
+<div class="project-copy">
+<h3>Угловой диван в двух оттенках</h3>
+<p class="project-result">Сиденья и спинку перетянули светло-серой тканью. Для основания и боковин выбрали тёмный оттенок.</p>
+<dl class="project-details">
+<div>
+<dt>Тип ткани</dt>
+<dd><span class="project-fabric"><img alt="" height="46" loading="lazy" src="../assets/quiz-fabric-velour.webp" width="46"/><span>Велюр двух оттенков</span></span></dd>
+</div>
+<div><dt>Работы</dt><dd>Перетяжка сидений, спинки и подлокотников</dd></div>
+</dl>
+<a class="button button-gold" href="peretyazhka-divanov.html#portfolio">Перетяжка диванов</a>
+</div>
+</article>
+<article class="project" hidden="" id="project-chair">
+<div class="project-media">
+<div class="comparison" style="--split: 48%">
+<img alt="Кресло в терракотовой обивке" height="900" loading="lazy" src="../assets/service-chair-phone.webp" width="900"/>
+<img alt="Воссозданный вид кресла до перетяжки" class="comparison-before" height="900" loading="lazy" src="../assets/project-chair-before-phone.webp" width="900"/>
+<span class="side-label side-before">До</span><span class="side-label side-after">После</span>
+<span aria-hidden="true" class="comparison-divider"><span><svg class="icon"><use href="#gd-icon-compare"></use></svg></span></span>
+<input aria-label="Сравнить кресло до и после" max="100" min="0" type="range" value="48"/>
+</div>
+<div aria-label="Фотографии проекта" class="project-thumbnails" role="group">
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: общий вид" class="project-thumbnail" data-project-image="Кресло в терракотовой обивке" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/service-chair-phone.webp" width="120"/></button>
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: вид сбоку" class="project-thumbnail" data-project-image="Вид сбоку" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/project-chair-side.webp" width="120"/></button>
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: крупный план" class="project-thumbnail" data-project-image="Шов сиденья и деревянный подлокотник крупным планом" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/project-chair-detail.webp" width="120"/></button>
+</div>
+</div>
+<div class="project-copy">
+<h3>Домашнее кресло в терракотовой ткани</h3>
+<p class="project-result">На сиденье и спинке заменили потёртую обивку. Деревянные подлокотники и форму подушек сохранили.</p>
+<dl class="project-details">
+<div>
+<dt>Тип ткани</dt>
+<dd><span class="project-fabric"><img alt="" height="46" loading="lazy" src="../assets/quiz-fabric-matting.webp" width="46"/><span>Рогожка</span></span></dd>
+</div>
+<div><dt>Работы</dt><dd>Перетяжка сиденья и спинки</dd></div>
+</dl>
+<a class="button button-gold" href="peretyazhka-kresel.html">Перетяжка кресел</a>
+</div>
+</article>
+<article class="project" hidden="" id="project-bed">
+<div class="project-media">
+<div class="comparison" style="--split: 48%">
+<img alt="Кровать со светлым мягким изголовьем" height="900" loading="lazy" src="../assets/service-bed-phone.webp" width="900"/>
+<img alt="Воссозданный вид изголовья до перетяжки" class="comparison-before" height="900" loading="lazy" src="../assets/project-bed-before-phone.webp" width="900"/>
+<span class="side-label side-before">До</span><span class="side-label side-after">После</span>
+<span aria-hidden="true" class="comparison-divider"><span><svg class="icon"><use href="#gd-icon-compare"></use></svg></span></span>
+<input aria-label="Сравнить изголовье до и после" max="100" min="0" type="range" value="48"/>
+</div>
+<div aria-label="Фотографии проекта" class="project-thumbnails" role="group">
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: общий вид" class="project-thumbnail" data-project-image="Кровать со светлым мягким изголовьем" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/service-bed-phone.webp" width="120"/></button>
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: вид сбоку" class="project-thumbnail" data-project-image="Вид сбоку" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/project-bed-side.webp" width="120"/></button>
+<button aria-controls="project-lightbox" aria-haspopup="dialog" aria-label="Открыть фото: крупный план" class="project-thumbnail" data-project-image="Фактура и швы изголовья крупным планом" type="button"><img alt="" decoding="async" height="90" loading="lazy" src="../assets/project-bed-detail.webp" width="120"/></button>
+</div>
+</div>
+<div class="project-copy">
+<h3>Светлое изголовье с вертикальными швами</h3>
+<p class="project-result">Заменили тёмную обивку на светлую ткань. Сохранили форму изголовья, вертикальные швы и отделку по краю.</p>
+<dl class="project-details">
+<div>
+<dt>Тип ткани</dt>
+<dd><span class="project-fabric"><img alt="" height="46" loading="lazy" src="../assets/quiz-fabric-chenille.webp" width="46"/><span>Шенилл</span></span></dd>
+</div>
+<div><dt>Работы</dt><dd>Замена обивки на всех панелях изголовья</dd></div>
+</dl>
+<a class="button button-gold" href="peretyazhka-krovatey.html">Перетяжка изголовий</a>
+</div>
+</article>
+</div>
+<div class="reupholstery-estimate">
+  <div>
+    <h3>Рассчитайте стоимость перетяжки</h3>
+    <p>Укажите, какую мебель хотите обновить, что с ней случилось и какую обивку рассматриваете.</p>
+  </div>
+  <a class="button button-dark" href="../#quiz"><span>Рассчитать стоимость</span></a>
+</div>
+</div>
+<dialog aria-label="Фотографии проекта" class="dialog project-lightbox" id="project-lightbox">
+<button aria-label="Закрыть галерею" autofocus="" class="close-button" data-close="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-close"></use></svg></button>
+<button aria-label="Предыдущая фотография" class="project-lightbox-arrow" data-gallery-prev="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg></button>
+<img alt=""/>
+<button aria-label="Следующая фотография" class="project-lightbox-arrow" data-gallery-next="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg></button>
+</dialog>
+</section>
+<section class="seo-band" id="furniture-repair" aria-labelledby="seo-title">
+  <div class="shell section seo-copy">
+    <div class="seo-copy-intro">
+      <h2 id="seo-title" tabindex="-1">Перетяжка и ремонт мебели в Москве</h2>
+      <p class="section-subtitle">Заменяем обивку, восстанавливаем наполнитель и ремонтируем детали, от которых зависит удобство мебели.</p>
+      <div class="seo-copy-teaser">
+        <p>Если ткань порвалась на одном подлокотнике, сначала уточним, можно ли обновить только его. Когда просела вся посадка или мебель начала шататься, осмотрим основание и крепления до выбора обивки. Так проще согласовать объём работ и сразу посчитать расход материала.</p>
+        <p>Для предварительной оценки сфотографируйте предмет целиком, снимите повреждения крупным планом и укажите размеры. У раскладного дивана стоит показать ещё и спальное место.</p>
+      </div>
+    </div>
+    <div class="seo-copy-continuation" id="seo-continuation">
+      <div class="seo-copy-expanded">
+        <img class="seo-copy-photo" src="../assets/seo-upholstery-avito.webp" width="1267" height="960" loading="lazy" decoding="async" alt="Угловой диван после перетяжки светлой тканью">
+        <h3 tabindex="-1">Какие детали можно обновить</h3>
+        <p>При <a class="underlined" href="peretyazhka-divanov.html">перетяжке дивана</a> меняем ткань на сиденьях, спинке и боковинах. У угловой модели можно начать с одной секции. На <a class="underlined" href="peretyazhka-kresel.html">креслах</a> и <a class="underlined" href="peretyazhka-stulev.html">стульях</a> проверяем, можно ли отделить мягкую часть и сохранить деревянные подлокотники или ножки.</p>
+        <p>У <a class="underlined" href="peretyazhka-krovatey.html">кровати</a> обновляем мягкое изголовье и боковые панели. У <a class="underlined" href="peretyazhka-kuhonnyh-ugolkov.html">кухонного уголка</a> можно перетянуть сиденья и спинки по отдельности. Если повреждена сама поверхность стола или комода, подойдёт <a class="underlined" href="restavratsiya-derevyannoy-mebeli.html">реставрация деревянной мебели</a>.</p>
+        <h3>Как выбираем обивку и рассчитываем цену</h3>
+        <p>Для мебели, которой пользуются каждый день, важны простота ухода и плотность ткани. Если дома есть питомцы, сравните фактуру образцов и уточните правила чистки. При выезде дизайнера можно посмотреть фактуры и сравнить оттенки при домашнем освещении.</p>
+        <p>На стоимость влияют размер мебели, расход ткани и состояние деталей под обивкой. Для крупного рисунка может потребоваться больше материала, чтобы состыковать узор на швах. Если нужно отремонтировать каркас или заменить механизм, эти работы согласуем отдельно.</p>
+        <h3>Выезд, доставка и гарантия</h3>
+        <p>В Москве дизайнер бесплатно привезёт образцы и осмотрит мебель. После осмотра согласуем цену и запишем объём работ в договоре. Мебель заберём на фабрику, после перетяжки привезём и соберём. Условия гарантии закрепим в договоре.</p>
+        <p><a class="underlined" href="#contacts">Оставить заявку на выезд дизайнера</a></p>
+      </div>
+    </div>
+    <button class="seo-copy-toggle" type="button" aria-controls="seo-continuation" aria-expanded="true" hidden>
+      <span>Свернуть</span><svg class="icon icon-expand" aria-hidden="true"><use href="#gd-icon-plus"></use></svg><svg class="icon icon-collapse" aria-hidden="true"><use href="#gd-icon-minus"></use></svg>
+    </button>
+  </div>
+</section>
 </main>
 <section aria-labelledby="contact-title" class="contact-band" id="contacts">
 <div aria-hidden="true" class="contact-backdrop"></div>

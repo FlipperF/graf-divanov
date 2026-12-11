@@ -307,24 +307,19 @@
 }
 .project-details dt { margin-bottom: 7px; color: var(--gold-tint); font-size: 1rem; font-weight: 700; }
 .project-details dd { color: #fffaf4; line-height: 1.42; }
-.project-fabric-link {
+.project-fabric {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   min-height: 46px;
-  text-decoration-color: var(--gold-tint);
-  text-underline-offset: .22em;
 }
-.project-fabric-link img {
+.project-fabric img {
   flex: 0 0 46px;
   width: 46px;
   height: 46px;
   border: 1px solid rgb(251 247 240 / .4);
   border-radius: 3px;
   object-fit: cover;
-}
-@media (hover: hover) and (pointer: fine) {
-  .project-fabric-link:hover { color: var(--gold-tint); }
 }
 .project-thumbnails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(7px, .85vw, 14px); margin-top: clamp(9px, 1vw, 16px); }
 .project-thumbnail { padding: 0; overflow: hidden; border: 1px solid var(--surface-line); border-radius: 5px; background: var(--surface-soft); }
@@ -1125,9 +1120,11 @@
   .process-intro { padding-top: 0; }
 }
 @media (max-width: 900px) {
+  .blog-band:has(+ .seo-band) { --section-end-scale: .5; }
+  .seo-copy { padding-block: var(--section-padding); }
   .contact-band { --contact-peek: 0px; }
   .contact-backdrop::after { background: linear-gradient(rgb(247 242 235 / .78), rgb(255 253 250 / .96) 46%, rgb(255 253 250 / .98)); }
-  .contact-layout { min-height: 0; padding-block: clamp(28px, 6vw, 50px); }
+  .contact-layout { min-height: 0; padding-block: var(--section-padding); }
   .contact-content { width: 100%; }
   .contact-portrait { display: none; }
 }
@@ -1136,6 +1133,7 @@
   .project-switch button { padding-inline: 10px; font-size: .8rem; }
   .comparison { aspect-ratio: 1.5; }
   .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-facts li > div { min-width: 0; overflow-wrap: anywhere; }
   .about-brand-card { left: 0; }
   .blog-grid { grid-template-columns: minmax(0, 1fr); }
   .footer .brand strong { white-space: normal; }
@@ -1161,7 +1159,6 @@
   .contact-fields .button { margin-top: 3px; }
 }
 @media (max-width: 640px) {
-  .contact-layout { padding-block-end: clamp(48px, 12vw, 68px); }
   .footer { padding-block: clamp(48px, 12vw, 68px); }
   .footer .brand { max-width: 100%; gap: 10px; }
   .footer .brand img { width: clamp(58px, 17vw, 74px); }
