@@ -8,8 +8,6 @@ function setSeoExpanded(expanded) {
   seoContinuation.inert = !expanded;
 }
 
-setSeoExpanded(false);
-seoToggle.hidden = false;
 seoToggle.addEventListener("click", (event) => {
   const expanded = seoContinuation.inert;
   setSeoExpanded(expanded);

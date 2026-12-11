@@ -56,7 +56,7 @@ function buildReviewPagination() {
 
 function scheduleReviewRotation() {
   clearTimeout(reviewTimer);
-  if (!carouselVisible || rotationPaused || reduceReviewMotion.matches || document.hidden ||
+  if (!carouselVisible || rotationPaused || compactReviews.matches || reduceReviewMotion.matches || document.hidden ||
       reviewDialog.open || reviews.matches(":hover, :focus-within") || reviewPageStarts.length < 2) return;
   reviewTimer = setTimeout(() => {
     showReviewPage(currentReviewPage() + 1);
@@ -65,7 +65,7 @@ function scheduleReviewRotation() {
 }
 
 function updateReviewRotationControl() {
-  rotationButton.hidden = reduceReviewMotion.matches;
+  rotationButton.hidden = compactReviews.matches || reduceReviewMotion.matches;
   rotationButton.toggleAttribute("data-paused", rotationPaused);
   rotationButton.setAttribute("aria-label", rotationPaused ? "Запустить автопрокрутку" : "Приостановить автопрокрутку");
   scheduleReviewRotation();
@@ -105,7 +105,10 @@ rotationButton.addEventListener("click", () => {
 reviews.addEventListener("focusout", () => queueMicrotask(scheduleReviewRotation));
 reviewDialog.addEventListener("close", scheduleReviewRotation);
 document.addEventListener("visibilitychange", scheduleReviewRotation);
-compactReviews.addEventListener("change", buildReviewPagination);
+compactReviews.addEventListener("change", () => {
+  buildReviewPagination();
+  updateReviewRotationControl();
+});
 reduceReviewMotion.addEventListener("change", updateReviewRotationControl);
 buildReviewPagination();
 updateReviewRotationControl();

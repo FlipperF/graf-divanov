@@ -32,7 +32,7 @@
 .overview-breadcrumbs .icon { width: .9em; height: .9em; transform: rotate(-90deg); }
 .overview-intro h1 { margin: clamp(15px, 2vw, 27px) 0 0; font-size: clamp(2rem, 4vw, 3.75rem); font-weight: 650; line-height: 1.1; }
 .overview-intro p { margin: 10px 0 0; max-width: 62ch; color: #ead9d0; font-size: clamp(1rem, 1.25vw, 1.125rem); text-wrap: pretty; }
-.overview-content { min-block-size: clamp(460px, 65svh, 720px); background: #fff; }
+.overview-content { min-block-size: clamp(64px, 12svh, 120px); background: #fff; }
 
 @media (width > 960px) {
   .overview-banner { padding-block-start: calc(var(--desktop-masthead-height) + var(--desktop-navigation-height) + 1px); }
