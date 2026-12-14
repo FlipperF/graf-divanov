@@ -70,6 +70,9 @@
 .service-card p { padding-top: 8px; color: #dec7c4; font-size: clamp(.875rem, 1.05vw, 1.025rem); line-height: 1.43; }
 .service-card .button { min-height: 48px; margin-top: 12px; padding-block: 8px; }
 .service-card .button:focus-visible { outline-color: #fffaf4; }
+.service-card a.button::after { position: absolute; z-index: 1; inset: 0; cursor: pointer; content: ""; }
+.service-card a.button:active { transform: none; }
+.service-card a.button:focus-visible::after { outline: 2px solid #fffaf4; outline-offset: -5px; }
 @media (hover: hover) and (pointer: fine) {
   .service-card .button:hover { background: var(--gold-hover); }
 }
@@ -682,6 +685,21 @@
 }
 
 .offers-band, .blog-band { background: var(--surface); }
+.offer-badge {
+  display: inline-block;
+  margin-inline-end: .45em;
+  padding: .3em .55em;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--deep-wine);
+  font-size: clamp(.72rem, .52em, .95rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: normal;
+  text-shadow: none;
+  vertical-align: .2em;
+  white-space: nowrap;
+}
 .offers-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.65vw, 24px); }
 .offer-card {
   position: relative;
@@ -715,6 +733,10 @@
 .offer-card h3 { color: inherit; font-size: clamp(1.22rem, 2vw, 2.23rem); font-weight: 680; letter-spacing: -.025em; line-height: 1.12; }
 .offer-card p { max-width: 23ch; color: inherit; font-size: clamp(.88rem, 1vw, 1.03rem); line-height: 1.42; }
 .offer-card .text-button { min-height: 52px; margin-top: auto; padding: .7em 0; color: var(--offer-link); font-size: clamp(1rem, 1.12vw, 1.12rem); line-height: 1.25; text-align: left; }
+.offer-card:has(.text-button) { cursor: pointer; }
+.offer-card :is(a.text-button, .text-button:focus-visible)::after { position: absolute; z-index: 1; inset: 0; content: ""; }
+.offer-card button.text-button::after { pointer-events: none; }
+.offer-card .text-button:focus-visible::after { outline: 2px solid currentColor; outline-offset: -5px; }
 .offer-card-art { position: absolute; z-index: -1; width: 61%; height: auto; inset: auto -11% -4% auto; pointer-events: none; }
 .services-groups { min-width: 0; }
 .services-offers {

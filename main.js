@@ -10,9 +10,9 @@ if (location.protocol === "file:") {
   });
 }
 
-document.querySelectorAll(".fabric-grid, .blog-grid").forEach((grid) => {
+document.querySelectorAll(".fabric-grid, .blog-grid, .service-grid").forEach((grid) => {
   grid.addEventListener("click", (event) => {
-    if (event.target.closest(':is(.fabric-card, .blog-card)[href="#"]')) event.preventDefault();
+    if (event.target.closest(':is(.fabric-card, .blog-card, .service-card a.button)[href="#"]')) event.preventDefault();
   });
 });
 
@@ -198,6 +198,9 @@ document.querySelectorAll("[data-lead]").forEach((button) => {
   button.setAttribute("aria-haspopup", "dialog");
   button.setAttribute("aria-controls", leadDialogs.get(button.dataset.lead).dialog.id);
   button.addEventListener("click", () => openLead(button.dataset.lead, button.dataset.service, button.dataset.offerDetails));
+  button.closest(".offer-card")?.addEventListener("click", (event) => {
+    if (!button.contains(event.target)) button.click();
+  });
 });
 
 const search = servicesDialog.querySelector('input[type="search"]');

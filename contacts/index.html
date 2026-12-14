@@ -11,10 +11,10 @@
 <meta name="keywords" content="Фабрика Граф Диванов контакты, перетяжка мебели в Москве телефон, вызов дизайнера">
 <link href="../assets/favicon.png" rel="icon" sizes="64x64" type="image/png"/>
 <link href="../styles.css?v=active-navigation" rel="stylesheet"/>
-<link href="../sections.css?v=mobile-spacing" rel="stylesheet"/>
-<link href="../overview.css?v=compact-placeholder" rel="stylesheet"/>
+<link href="../sections.css?v=gift-offer-badge" rel="stylesheet"/>
+<link href="../overview.css?v=contact-columns" rel="stylesheet"/>
 <script defer="" src="../forms.js?v=lead-message"></script>
-<script defer="" src="../main.js?v=section-routes"></script>
+<script defer="" src="../main.js?v=offer-card-actions"></script>
 </head>
 <body class="home-page overview-page" id="top">
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" data-icon-sprite>
@@ -149,7 +149,7 @@
 <button class="button button-gold site-menu-cta" data-lead="consult" type="button">Заказать звонок</button>
 <div class="site-menu-contacts">
 <button class="phone-button" data-open-phone="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-phone"></use></svg><span data-phone-label="">+7 (499) 999-99-99</span></button>
-<p><svg aria-hidden="true" class="icon"><use href="#gd-icon-pin"></use></svg><span>г. Москва, Тестовая улица, 1</span></p>
+<p><svg aria-hidden="true" class="icon"><use href="#gd-icon-pin"></use></svg><span>Москва, ул. Ленина, 10</span></p>
 <a href="mailto:info@graf-divanov.example"><svg aria-hidden="true" class="icon"><use href="#gd-icon-mail"></use></svg>info@graf-divanov.example</a>
 <p><svg aria-hidden="true" class="icon"><use href="#gd-icon-clock"></use></svg><span>Ежедневно с 8.50 до 20.00</span></p>
 </div>
@@ -174,11 +174,56 @@
 <svg aria-hidden="true" class="icon"><use href="#gd-icon-chevron-down"></use></svg>
 <span aria-current="page">Контакты</span>
 </nav>
-<h1 id="overview-title">Контакты</h1>
+<h1 id="overview-title">Контактная информация</h1>
 <p>Позвоните, напишите в мессенджер или оставьте заявку на сайте.</p>
 </div>
 </section>
-<div class="overview-content"></div>
+<section class="contact-location section" data-section-tone="surface" aria-label="Адрес и способы связи">
+  <div class="shell contact-location-grid">
+    <div class="contact-location-card">
+      <dl class="contact-location-details">
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#gd-icon-pin"></use></svg>Адрес</dt><dd>Москва, ул. Ленина, 10</dd></div>
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#gd-icon-phone"></use></svg>Телефон</dt><dd><button class="phone-button" data-open-phone type="button"><span data-phone-label>+7 (499) 999-99-99</span></button></dd></div>
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#gd-icon-clock"></use></svg>График работы</dt><dd>Ежедневно с 8.50 до 20.00</dd></div>
+      </dl>
+      <div class="messenger-links" role="group" aria-label="Мессенджеры">
+<button aria-label="Написать в MAX" class="messenger-button" data-messenger="max" title="MAX" type="button"><img alt="" height="44" src="../assets/max.svg" width="44"/></button>
+<button aria-label="Написать в Telegram" class="messenger-button" data-messenger="telegram" title="Telegram" type="button"><img alt="" height="44" src="../assets/telegram.svg" width="44"/></button>
+<button aria-label="Написать в WhatsApp" class="messenger-button" data-messenger="whatsapp" title="WhatsApp" type="button"><img alt="" height="44" src="../assets/whatsapp.svg" width="44"/></button>
+      </div>
+      <p>Подскажем, как обновить мебель, и договоримся об удобном времени выезда дизайнера.</p>
+      <button class="button button-gold" data-lead="consult" type="button">Получить консультацию</button>
+    </div>
+    <div class="contact-location-map">
+      <iframe title="Яндекс Карты — Москва" src="https://yandex.ru/map-widget/v1/?ll=37.6176%2C55.7558&amp;z=13&amp;scroll=false" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+<section class="contact-requisites section" data-section-tone="surface" aria-labelledby="contact-requisites-title">
+  <div class="shell">
+    <h2 id="contact-requisites-title">Реквизиты организации</h2>
+    <div class="contact-requisites-grid">
+      <div>
+        <h3>Данные ИП</h3>
+        <dl>
+          <div><dt>Индивидуальный предприниматель</dt><dd>Иванов Иван Иванович</dd></div>
+          <div><dt>ИНН</dt><dd>000000000000</dd></div>
+          <div><dt>ОГРНИП</dt><dd>000000000000000</dd></div>
+          <div><dt>Адрес регистрации</dt><dd>Москва, ул. Ленина, 10</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Банковские реквизиты</h3>
+        <dl>
+          <div><dt>Банк</dt><dd>АО Банк «Пример»</dd></div>
+          <div><dt>БИК</dt><dd>000000000</dd></div>
+          <div><dt>Расчётный счёт</dt><dd>00000000000000000000</dd></div>
+          <div><dt>Корреспондентский счёт</dt><dd>00000000000000000000</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 <section aria-labelledby="contact-title" class="contact-band" id="contacts">
 <div aria-hidden="true" class="contact-backdrop"></div>
@@ -244,7 +289,7 @@
 <a class="underlined" href="mailto:info@graf-divanov.example">info@graf-divanov.example</a>
 </div>
 <div>
-<p>г. Москва, Тестовая улица, 1</p>
+<p>Москва, ул. Ленина, 10</p>
 </div>
 </div>
 <div class="footer-column">
