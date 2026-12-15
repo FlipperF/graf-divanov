@@ -59,7 +59,7 @@ document.querySelectorAll(".project-thumbnails").forEach((group) => {
   pictures.forEach((picture, index) => {
     picture.addEventListener("click", () => {
       galleryImages = pictures;
-      projectLightbox.setAttribute("aria-label", group.closest(".project").querySelector("h3").textContent);
+      projectLightbox.setAttribute("aria-label", group.closest(".project").querySelector("h2, h3").textContent);
       showProjectImage(index);
       projectLightbox.showModal();
     });

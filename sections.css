@@ -872,10 +872,10 @@
 .blog-card-teaser, .blog-card .blog-card-arrow { display: none; }
 .news-index .blog-band { background: var(--surface-soft); }
 .news-index .blog-band .section-heading { display: none; }
-.news-index .blog-card { background: #fff; }
-.news-index .blog-card-teaser { display: block; color: var(--muted); text-wrap: pretty; }
-.news-index .blog-card .underlined { display: inline-flex; align-items: center; gap: 5px; }
-.news-index .blog-card .blog-card-arrow { display: block; width: 1em; height: 1em; }
+:is(.news-index .blog-card, .work-card) { background: #fff; }
+:is(.news-index .blog-card, .work-card) .blog-card-teaser { display: block; color: var(--muted); text-wrap: pretty; }
+:is(.news-index .blog-card, .work-card) .underlined { display: inline-flex; align-items: center; gap: 5px; }
+:is(.news-index .blog-card, .work-card) .blog-card-arrow { display: block; width: 1em; height: 1em; }
 @media (hover: hover) {
   .blog-card:hover { border-color: var(--wine); }
 }
@@ -948,11 +948,56 @@
   content: "";
 }
 .seo-copy h3 { margin: 0 0 12px; }
-.seo-copy-expanded :is(ul, p) + h3 { margin-top: clamp(22px, 3vw, 40px); }
+.seo-copy-expanded :is(ul, ol, p) + h3 { margin-top: clamp(22px, 3vw, 40px); }
 .seo-copy h4 { margin: 20px 0 7px; color: var(--wine); font-size: clamp(1rem, 1.25vw, 1.2rem); }
-.seo-copy ul { padding-inline-start: 1.25em; color: var(--muted); }
-.seo-copy li + li { margin-top: 7px; }
-.seo-copy li::marker { color: var(--wine); }
+.seo-copy :is(ul, ol) { color: var(--muted); }
+:is(.article-detail-copy, .seo-copy) :is(ul, ol) {
+  margin-block: 14px;
+  padding-inline-start: 0;
+}
+:is(.article-detail-copy, .seo-copy) :is(ul, ol) > li {
+  position: relative;
+  padding-inline-start: 2.55rem;
+}
+:is(.article-detail-copy, .seo-copy) :is(ul, ol) > li + li { margin-block-start: 12px; }
+:is(.article-detail-copy, .seo-copy) li > :is(ul, ol) { margin-block: 8px; }
+:is(.article-detail-copy, .seo-copy) :is(ul, ol) > li::marker { color: transparent; font-size: 0; }
+:is(.article-detail-copy, .seo-copy) :is(ul, ol) > li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: .1em;
+}
+:is(.article-detail-copy, .seo-copy) ul > li::before {
+  inset-inline-start: .38rem;
+  inset-block-start: .43em;
+  width: .72em;
+  height: .72em;
+  border: 2px solid var(--wine);
+  border-radius: 50%;
+  background: var(--gold);
+  content: "";
+}
+:is(.article-detail-copy, .seo-copy) ol > li::before {
+  display: grid;
+  place-items: center;
+  min-width: 1.65rem;
+  min-height: 1.5rem;
+  padding-inline: .24rem;
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--wine);
+  font-size: .82em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  content: counter(list-item) / "";
+}
+@supports (counter-set: list-item attr(value type(<integer>))) {
+  :is(.article-detail-copy, .seo-copy) ol > li[value] {
+    counter-reset: none;
+    counter-set: list-item attr(value type(<integer>));
+  }
+}
 .seo-copy-photo {
   float: right;
   width: min(36%, 460px);

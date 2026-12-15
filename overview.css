@@ -55,53 +55,6 @@
 .article-detail-copy p { max-width: none; }
 .article-detail-copy :is(p, ul, ol) + p { margin-top: 12px; }
 .article-detail-copy > h2 { margin: 28px 0 12px; font-size: clamp(1.3rem, 2.2vw, 2rem); }
-.article-detail-copy :is(ul, ol) {
-  margin-block: 14px;
-  padding-inline-start: 0;
-}
-.article-detail-copy :is(ul, ol) > li {
-  position: relative;
-  padding-inline-start: 2.55rem;
-}
-.article-detail-copy :is(ul, ol) > li + li { margin-block-start: 12px; }
-.article-detail-copy li > :is(ul, ol) { margin-block: 8px; }
-.article-detail-copy :is(ul, ol) > li::marker { color: transparent; font-size: 0; }
-.article-detail-copy :is(ul, ol) > li::before {
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: .1em;
-}
-.article-detail-copy ul > li::before {
-  inset-inline-start: .38rem;
-  inset-block-start: .43em;
-  width: .72em;
-  height: .72em;
-  border: 2px solid var(--wine);
-  border-radius: 50%;
-  background: var(--gold);
-  content: "";
-}
-.article-detail-copy ol > li::before {
-  display: grid;
-  place-items: center;
-  min-width: 1.65rem;
-  min-height: 1.5rem;
-  padding-inline: .24rem;
-  border-radius: 5px;
-  background: var(--gold);
-  color: var(--wine);
-  font-size: .82em;
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-  content: counter(list-item) / "";
-}
-@supports (counter-set: list-item attr(value type(<integer>))) {
-  .article-detail-copy ol > li[value] {
-    counter-reset: none;
-    counter-set: list-item attr(value type(<integer>));
-  }
-}
 .article-photo { margin: clamp(18px, 2vw, 32px) 0 0; }
 .article-photo img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 9px; }
 .article-detail-copy { container-type: inline-size; }
