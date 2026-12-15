@@ -1,43 +1,46 @@
-const pageUrl = new URL(window.location.href);
 const projectSwitch = document.querySelector(".project-switch");
 const projectScrollGuide = document.querySelector(".project-switch-guide");
-const projectButtons = [...projectSwitch.querySelectorAll("button")];
 
-function updateProjectScrollGuide() {
-  const { clientWidth, scrollWidth, scrollLeft } = projectSwitch;
-  const maxScroll = scrollWidth - clientWidth;
-  projectScrollGuide.hidden = maxScroll < 1;
-  if (projectScrollGuide.hidden) return;
+if (projectSwitch && projectScrollGuide) {
+  const pageUrl = new URL(window.location.href);
+  const projectButtons = [...projectSwitch.querySelectorAll("button")];
 
-  const offset = Math.max(0, Math.min(scrollLeft, maxScroll));
-  projectScrollGuide.style.setProperty("--project-scroll-width", `${100 * clientWidth / scrollWidth}%`);
-  projectScrollGuide.style.setProperty("--project-scroll-offset", `${100 * offset / clientWidth}%`);
-}
+  function updateProjectScrollGuide() {
+    const { clientWidth, scrollWidth, scrollLeft } = projectSwitch;
+    const maxScroll = scrollWidth - clientWidth;
+    projectScrollGuide.hidden = maxScroll < 1;
+    if (projectScrollGuide.hidden) return;
 
-projectSwitch.addEventListener("scroll", updateProjectScrollGuide, { passive: true });
-const projectSwitchObserver = new ResizeObserver(updateProjectScrollGuide);
-projectSwitchObserver.observe(projectSwitch);
-projectButtons.forEach((button) => projectSwitchObserver.observe(button));
-
-function selectProject(button) {
-  projectButtons.forEach((item) => {
-    const isSelected = item === button;
-    item.setAttribute("aria-pressed", String(isSelected));
-    document.getElementById(item.getAttribute("aria-controls")).hidden = !isSelected;
-  });
-
-  if (projectSwitch.scrollWidth > projectSwitch.clientWidth) {
-    const rail = projectSwitch.getBoundingClientRect();
-    const selected = button.getBoundingClientRect();
-    const delta = Math.min(0, selected.left - rail.left) || Math.max(0, selected.right - rail.right);
-    if (delta) projectSwitch.scrollBy({ left: delta });
+    const offset = Math.max(0, Math.min(scrollLeft, maxScroll));
+    projectScrollGuide.style.setProperty("--project-scroll-width", `${100 * clientWidth / scrollWidth}%`);
+    projectScrollGuide.style.setProperty("--project-scroll-offset", `${100 * offset / clientWidth}%`);
   }
+
+  projectSwitch.addEventListener("scroll", updateProjectScrollGuide, { passive: true });
+  const projectSwitchObserver = new ResizeObserver(updateProjectScrollGuide);
+  projectSwitchObserver.observe(projectSwitch);
+  projectButtons.forEach((button) => projectSwitchObserver.observe(button));
+
+  function selectProject(button) {
+    projectButtons.forEach((item) => {
+      const isSelected = item === button;
+      item.setAttribute("aria-pressed", String(isSelected));
+      document.getElementById(item.getAttribute("aria-controls")).hidden = !isSelected;
+    });
+
+    if (projectSwitch.scrollWidth > projectSwitch.clientWidth) {
+      const rail = projectSwitch.getBoundingClientRect();
+      const selected = button.getBoundingClientRect();
+      const delta = Math.min(0, selected.left - rail.left) || Math.max(0, selected.right - rail.right);
+      if (delta) projectSwitch.scrollBy({ left: delta });
+    }
+  }
+  projectButtons.forEach((button) => {
+    button.addEventListener("click", () => selectProject(button));
+  });
+  const requestedProject = projectButtons.find((button) => button.getAttribute("aria-controls") === pageUrl.searchParams.get("project"));
+  if (requestedProject) selectProject(requestedProject);
 }
-projectButtons.forEach((button) => {
-  button.addEventListener("click", () => selectProject(button));
-});
-const requestedProject = projectButtons.find((button) => button.getAttribute("aria-controls") === pageUrl.searchParams.get("project"));
-if (requestedProject) selectProject(requestedProject);
 
 const projectLightbox = document.querySelector("#project-lightbox");
 const lightboxImage = projectLightbox.querySelector("img");

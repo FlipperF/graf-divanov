@@ -934,7 +934,7 @@
   .reupholstery-benefits-layout { grid-template-columns: minmax(0, 1fr); }
   .reupholstery-benefits-photo { min-height: clamp(235px, 60vw, 390px); }
 }
-.seo-band { background: var(--surface); }
+.seo-band { background: var(--seo-background, var(--surface)); }
 .seo-copy { padding-block: 0 clamp(34px, 4.4vw, 68px); }
 .seo-copy-intro h2 { text-wrap: pretty; scroll-margin-block-start: 16px; }
 .seo-copy-teaser { position: relative; margin-top: 16px; }
@@ -944,7 +944,7 @@
   inset: auto 0 0;
   height: 5.65em;
   pointer-events: none;
-  background: linear-gradient(transparent, var(--surface));
+  background: linear-gradient(transparent, var(--seo-background, var(--surface)));
   content: "";
 }
 .seo-copy h3 { margin: 0 0 12px; }

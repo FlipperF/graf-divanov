@@ -11,9 +11,10 @@
 <link href="../../../assets/favicon.png" rel="icon" sizes="64x64" type="image/png"/>
 <link href="../../../styles.css?v=active-navigation" rel="stylesheet"/>
 <link href="../../../sections.css?v=news-surface-restore" rel="stylesheet"/>
-<link href="../../../overview.css?v=banner-images" rel="stylesheet"/>
+<link href="../../../overview.css?v=news-showroom" rel="stylesheet"/>
 <script defer="" src="../../../forms.js?v=lead-message"></script>
 <script defer="" src="../../../main.js?v=offer-card-actions"></script>
+<script src="../../../articles/articles.js?v=article-section-nav" defer></script>
 </head>
 <body class="home-page overview-page" id="top">
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" data-icon-sprite>
@@ -148,7 +149,7 @@
 <button class="button button-gold site-menu-cta" data-lead="consult" type="button">Заказать звонок</button>
 <div class="site-menu-contacts">
 <button class="phone-button" data-open-phone="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-phone"></use></svg><span data-phone-label="">+7 (499) 999-99-99</span></button>
-<p><svg aria-hidden="true" class="icon"><use href="#gd-icon-pin"></use></svg><span>г. Москва, Тестовая улица, 1</span></p>
+<p><svg aria-hidden="true" class="icon"><use href="#gd-icon-pin"></use></svg><span>г. Щёлково, Тестовая улица, 1</span></p>
 <a href="mailto:info@graf-divanov.example"><svg aria-hidden="true" class="icon"><use href="#gd-icon-mail"></use></svg>info@graf-divanov.example</a>
 <p><svg aria-hidden="true" class="icon"><use href="#gd-icon-clock"></use></svg><span>Ежедневно с 8.50 до 20.00</span></p>
 </div>
@@ -166,7 +167,7 @@
 </dialog>
 <main class="news-index" id="main">
 <section aria-labelledby="overview-title" class="overview-banner">
-<img class="overview-photo" src="../../../assets/overview-news.webp" alt="" fetchpriority="high" decoding="async">
+<img class="overview-photo overview-photo--news" src="../../../assets/overview-news.webp?v=showroom" alt="" fetchpriority="high" decoding="async">
 <div class="shell overview-intro">
 <nav aria-label="Хлебные крошки" class="overview-breadcrumbs">
 <a data-home-link="" href="../">Главная</a>
@@ -179,41 +180,50 @@
 </section>
 <section aria-labelledby="blog-title" class="blog-band" data-section-tone="surface" id="blog">
 <div class="shell section">
-<div class="section-heading section-heading--with-link">
-<div>
-<h2 id="blog-title">Новости и советы</h2>
-<p class="section-subtitle">Как выбрать обивку, разобраться в ремонте и ухаживать за мебелью.</p>
+<div class="section-heading">
+<h2 id="blog-title">Статьи о мебели</h2>
 </div>
-<a class="button button-outline" data-regional-link="" href="./">Все статьи</a>
-</div>
+<nav aria-label="Категории статей" data-article-filter>
+<ul class="article-categories">
+<li><a href="./#blog" data-category="">Все статьи</a></li>
+<li><a href="./?category=divany#blog" data-category="divany">Диваны</a></li>
+<li><a href="./?category=kresla#blog" data-category="kresla">Кресла</a></li>
+<li><a href="./?category=krovati#blog" data-category="krovati">Кровати и изголовья</a></li>
+<li><a href="./?category=stulya#blog" data-category="stulya">Стулья</a></li>
+<li><a href="./?category=kuhonnye-ugolki#blog" data-category="kuhonnye-ugolki">Кухонные уголки</a></li>
+<li><a href="./?category=derevyannaya-mebel#blog" data-category="derevyannaya-mebel">Деревянная мебель</a></li>
+<li><a href="./?category=poleznaya-informatsiya#blog" data-category="poleznaya-informatsiya">Полезная информация</a></li>
+</ul>
+</nav>
+<p class="article-empty" hidden>В этой категории пока нет статей.</p>
 <div class="blog-grid">
-<article>
-<a class="blog-card" href="#">
-<img alt="" decoding="async" height="900" loading="lazy" src="../../../assets/fabrics-phone.webp" width="900"/>
+<article data-article-category="poleznaya-informatsiya">
+<a class="blog-card" href="./tkan-dlya-mebeli-s-pitomtsami/">
+<img width="563" height="1000" alt="" decoding="async" loading="lazy" src="../../../assets/news-pet-fabric-cover.webp"/>
 <div class="blog-card-copy">
-<span>Выбор ткани</span>
+<span>Полезная информация</span>
 <h3>Как выбрать ткань, если дома кошка или собака</h3>
 <p class="blog-card-teaser">Сравниваем ткани по фактуре и объясняем, с какой обивки проще убрать шерсть и пятна.</p>
 <span class="underlined">Читать статью<svg aria-hidden="true" class="icon blog-card-arrow"><use href="#gd-icon-arrow-right"></use></svg></span>
 </div>
 </a>
 </article>
-<article>
-<a class="blog-card" href="#">
-<img alt="" decoding="async" height="898" loading="lazy" src="../../../assets/project-sofa-after.webp" width="1200"/>
+<article data-article-category="divany">
+<a class="blog-card" href="./kogda-dostatochno-zamenit-obivku-divana/">
+<img width="1200" height="900" alt="" decoding="async" loading="lazy" src="../../../assets/news-sofa-repair-cover.webp"/>
 <div class="blog-card-copy">
-<span>Ремонт мебели</span>
+<span>Диваны</span>
 <h3>Когда достаточно заменить обивку дивана</h3>
 <p class="blog-card-teaser">Показываем, как отличить износ ткани от проблем с наполнителем, каркасом или механизмом.</p>
 <span class="underlined">Читать статью<svg aria-hidden="true" class="icon blog-card-arrow"><use href="#gd-icon-arrow-right"></use></svg></span>
 </div>
 </a>
 </article>
-<article>
-<a class="blog-card" href="#">
-<img alt="" decoding="async" height="960" loading="lazy" src="../../../assets/workshop-phone.webp" width="1440"/>
+<article data-article-category="poleznaya-informatsiya">
+<a class="blog-card" href="./stoimost-peretyazhki-mebeli/">
+<img width="1200" height="540" alt="" decoding="async" loading="lazy" src="../../../assets/news-upholstery-cost-cover.webp"/>
 <div class="blog-card-copy">
-<span>Стоимость работ</span>
+<span>Полезная информация</span>
 <h3>Из чего складывается стоимость перетяжки мебели</h3>
 <p class="blog-card-teaser">Объясняем, как размеры мебели, расход ткани и объём ремонта влияют на цену перетяжки.</p>
 <span class="underlined">Читать статью<svg aria-hidden="true" class="icon blog-card-arrow"><use href="#gd-icon-arrow-right"></use></svg></span>
@@ -288,7 +298,8 @@
 <a class="underlined" href="mailto:info@graf-divanov.example">info@graf-divanov.example</a>
 </div>
 <div>
-<p>г. Москва, Тестовая улица, 1</p>
+<p class="footer-label">Адрес фабрики</p>
+<p>г. Щёлково, Тестовая улица, 1</p>
 </div>
 </div>
 <div class="footer-column">
@@ -457,7 +468,7 @@
 </ul>
 </section>
 <section aria-labelledby="catalog-business-title" id="catalog-business">
-<h3 id="catalog-business-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../../../assets/project-sofa-after.webp" width="44"/>Перетяжка мебели для бизнеса</h3>
+<h3 id="catalog-business-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../../../assets/menu-business-bench.webp" width="44"/>Перетяжка мебели для бизнеса</h3>
 <ul>
 <li><a data-catalog-item="" href="#">Перетяжка мебели для кафе</a></li>
 <li><a data-catalog-item="" href="#">Перетяжка мебели для ресторанов</a></li>

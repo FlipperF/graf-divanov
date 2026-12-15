@@ -15,7 +15,7 @@
 <script defer="" src="../../../forms.js?v=lead-message"></script>
 <script defer="" src="../../../main.js?v=service-card-links"></script>
 <link href="../../../service/landing.css?v=price-accordion" rel="stylesheet"/>
-<script defer src="../../../service/price-accordion.js"></script>
+<script defer src="../../../accordion.js"></script>
 <script defer src="../../../portfolio.js?v=shared"></script>
 <script defer src="../../../seo-copy.js?v=initially-collapsed"></script>
 </head>
@@ -152,7 +152,7 @@
 <button class="button button-gold site-menu-cta" data-lead="consult" type="button">Заказать звонок</button>
 <div class="site-menu-contacts">
 <button class="phone-button" data-open-phone="" type="button"><svg aria-hidden="true" class="icon"><use href="#gd-icon-phone"></use></svg><span data-phone-label="">+7 (499) 999-99-99</span></button>
-<p><svg aria-hidden="true" class="icon"><use href="#gd-icon-pin"></use></svg><span>г. Москва, Тестовая улица, 1</span></p>
+<p><svg aria-hidden="true" class="icon"><use href="#gd-icon-pin"></use></svg><span>г. Сергиев Посад, Тестовая улица, 1</span></p>
 <a href="mailto:info@graf-divanov.example"><svg aria-hidden="true" class="icon"><use href="#gd-icon-mail"></use></svg>info@graf-divanov.example</a>
 <p><svg aria-hidden="true" class="icon"><use href="#gd-icon-clock"></use></svg><span>Ежедневно с 8.50 до 20.00</span></p>
 </div>
@@ -229,7 +229,7 @@
 </div>
 </article>
 <article class="service-card">
-<img alt="" height="898" loading="lazy" src="../../../assets/project-sofa-after.webp" width="1200"/>
+<img alt="" height="898" loading="lazy" src="../../../assets/service-business-seating.webp" width="1200"/>
 <div class="service-card-copy">
 <h3 id="service-business">Перетяжка мебели для бизнеса</h3>
 <p>Обновляем диваны, кресла и стулья в офисах, кафе и зонах ожидания.</p>
@@ -245,7 +245,7 @@
 </div>
 </article>
 <article class="service-card">
-<img alt="" height="512" loading="lazy" src="../../../assets/service-wood-phone.webp" width="512"/>
+<img alt="" height="512" loading="lazy" src="../../../assets/service-problems-dresser.webp" width="512"/>
 <div class="service-card-copy">
 <h3 id="service-wood">Реставрация деревянной мебели</h3>
 <p>Восстанавливаем поверхность и отделку столов, комодов и другой деревянной мебели.</p>
@@ -424,8 +424,8 @@
 <div class="project-media">
 <div class="comparison" style="--split: 48%">
 <img alt="Угловой диван после перетяжки, фото фабрики с Авито" height="898" loading="lazy" src="../../../assets/project-sofa-after.webp" width="1200"/>
-<img alt="Воссозданный вид углового дивана до перетяжки" class="comparison-before" height="898" loading="lazy" src="../../../assets/project-sofa-before.webp" width="1200"/>
-<span class="side-label side-before">До</span><span class="side-label side-after">После</span>
+<img alt="Воссозданный вид углового дивана до перетяжки" class="comparison-before" height="1086" loading="lazy" src="../../../assets/project-sofa-before.webp?v=angle" width="1448"/>
+<span class="side-label side-before">До · реконструкция</span><span class="side-label side-after">После</span>
 <span aria-hidden="true" class="comparison-divider"><span><svg class="icon"><use href="#gd-icon-compare"></use></svg></span></span>
 <input aria-label="Сравнить угловой диван до и после" max="100" min="0" type="range" value="48"/>
 </div>
@@ -452,8 +452,8 @@
 <div class="project-media">
 <div class="comparison" style="--split: 48%">
 <img alt="Кресло в терракотовой обивке" height="900" loading="lazy" src="../../../assets/service-chair-phone.webp" width="900"/>
-<img alt="Воссозданный вид кресла до перетяжки" class="comparison-before" height="900" loading="lazy" src="../../../assets/project-chair-before-phone.webp" width="900"/>
-<span class="side-label side-before">До</span><span class="side-label side-after">После</span>
+<img alt="Воссозданный вид кресла до перетяжки" class="comparison-before" height="1254" loading="lazy" src="../../../assets/project-chair-before-phone.webp?v=angle" width="1254"/>
+<span class="side-label side-before">До · реконструкция</span><span class="side-label side-after">После</span>
 <span aria-hidden="true" class="comparison-divider"><span><svg class="icon"><use href="#gd-icon-compare"></use></svg></span></span>
 <input aria-label="Сравнить кресло до и после" max="100" min="0" type="range" value="48"/>
 </div>
@@ -480,8 +480,8 @@
 <div class="project-media">
 <div class="comparison" style="--split: 48%">
 <img alt="Кровать со светлым мягким изголовьем" height="900" loading="lazy" src="../../../assets/service-bed-phone.webp" width="900"/>
-<img alt="Воссозданный вид изголовья до перетяжки" class="comparison-before" height="900" loading="lazy" src="../../../assets/project-bed-before-phone.webp" width="900"/>
-<span class="side-label side-before">До</span><span class="side-label side-after">После</span>
+<img alt="Воссозданный вид изголовья до перетяжки" class="comparison-before" height="1254" loading="lazy" src="../../../assets/project-bed-before-phone.webp?v=angle" width="1254"/>
+<span class="side-label side-before">До · реконструкция</span><span class="side-label side-after">После</span>
 <span aria-hidden="true" class="comparison-divider"><span><svg class="icon"><use href="#gd-icon-compare"></use></svg></span></span>
 <input aria-label="Сравнить изголовье до и после" max="100" min="0" type="range" value="48"/>
 </div>
@@ -614,7 +614,8 @@
 <a class="underlined" href="mailto:info@graf-divanov.example">info@graf-divanov.example</a>
 </div>
 <div>
-<p>г. Москва, Тестовая улица, 1</p>
+<p class="footer-label">Адрес фабрики</p>
+<p>г. Сергиев Посад, Тестовая улица, 1</p>
 </div>
 </div>
 <div class="footer-column">
@@ -783,7 +784,7 @@
 </ul>
 </section>
 <section aria-labelledby="catalog-business-title" id="catalog-business">
-<h3 id="catalog-business-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../../../assets/project-sofa-after.webp" width="44"/>Перетяжка мебели для бизнеса</h3>
+<h3 id="catalog-business-title"><img alt="" class="services-category-thumbnail" height="44" loading="lazy" src="../../../assets/menu-business-bench.webp" width="44"/>Перетяжка мебели для бизнеса</h3>
 <ul>
 <li><a data-catalog-item="" href="#">Перетяжка мебели для кафе</a></li>
 <li><a data-catalog-item="" href="#">Перетяжка мебели для ресторанов</a></li>
