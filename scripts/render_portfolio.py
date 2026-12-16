@@ -298,7 +298,13 @@ def category_links(region: str, origin: str, current: str = "") -> str:
         url = relative(portfolio_path(region, key + "/" if key else ""), origin)
         active = ' aria-current="page"' if key == current else ""
         links.append(f'<a href="{url}"{active}>{label}</a>')
-    return '<nav class="work-categories" aria-label="Категории портфолио">' + "".join(links) + "</nav>"
+    return (
+        '<nav class="work-categories project-switch" aria-label="Категории портфолио">'
+        + "".join(links)
+        + '</nav>\n    <div aria-hidden="true" class="project-switch-guide" hidden>'
+        '<div class="project-switch-track"><span></span></div>'
+        '<svg aria-hidden="true" class="icon"><use href="#gd-icon-swipe"></use></svg></div>'
+    )
 
 
 def card(work: Work, region: str, origin: str, priority: bool = False) -> str:
@@ -387,7 +393,7 @@ def map_section(region: str, origin: str) -> str:
     <div class="work-map-frame" id="work-map-view">
       <iframe src="{widget}" title="Карта: {name}" loading="lazy" allowfullscreen></iframe>
       <button class="work-map-activate" type="button" hidden>Управлять картой</button>
-      <p class="work-map-demo-notice" role="status" hidden>Тестовая карта · условные точки</p>
+      <p class="work-map-demo-notice" role="status" hidden></p>
       <div class="work-map-interactive" aria-label="Интерактивная карта выполненных работ" hidden></div>
       <script type="application/json" data-work-map-projects>{project_data}</script>
     </div>
@@ -635,20 +641,21 @@ def render(region: str, base: str, shell: str, suffix: str,
     title, description, body = content
     page = rebase_links(shell, origin, base)
     page = city_switch(page, region, origin, suffix)
-    page = re.sub(r'(sections\.css)(?:\?[^"\s]*)?(?=")', r'\1?v=portfolio-blog-cards', page)
+    sections_version = "portfolio-blog-cards" if has_gallery else "portfolio-category-rail"
+    page = re.sub(r'(sections\.css)(?:\?[^"\s]*)?(?=")', rf'\1?v={sections_version}', page)
     page = re.sub(r"<title>.*?</title>", f"<title>{escape(title)}</title>", page, count=1)
     page = re.sub(
         r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{escape(description)}">',
         page, count=1,
     )
     page = re.sub(r'<meta name="keywords" content="[^"]*">\n', "", page, count=1)
-    layout_version = "portfolio-case-captions-4" if has_gallery else "portfolio-yandex-v2-0-1"
+    layout_version = "portfolio-case-captions-4" if has_gallery else "portfolio-category-rail"
     styles = f'<link rel="stylesheet" href="{relative("portfolio/layout.css", origin)}?v={layout_version}">\n'
     styles += f'<script defer src="{relative("seo-copy.js", origin)}?v=initially-collapsed"></script>\n'
     if not suffix:
-        styles += f'<script defer src="{relative("portfolio/map.js", origin)}?v=work-map-yandex-v2-0-2"></script>\n'
-    if has_gallery:
-        styles += f'<script defer src="{relative("portfolio.js", origin)}?v=case-captions"></script>\n'
+        styles += f'<script defer src="{relative("portfolio/map.js", origin)}?v=work-map-yandex-v2-0-3"></script>\n'
+    script_version = "case-captions" if has_gallery else "portfolio-category-rail"
+    styles += f'<script defer src="{relative("portfolio.js", origin)}?v={script_version}"></script>\n'
     page = page.replace("</head>", styles + "</head>", 1)
     page = page.replace('<main id="main"></main>', f'<main id="main">\n{body}\n</main>', 1)
     destination = SITE / origin / "index.html"
@@ -665,6 +672,7 @@ def main() -> None:
             raise ValueError(f"{base} must contain the site main element")
         shell = re.sub(r'<script defer src="(?:[^"]*/)?seo-copy\.js[^"]*"></script>\n', "", shell)
         shell = re.sub(r'<script defer src="(?:[^"]*/)?map\.js[^"]*"></script>\n', "", shell)
+        shell = re.sub(r'<script defer src="(?:[^"]*/)?portfolio\.js[^"]*"></script>\n', "", shell)
         shell = re.sub(r'<link rel="stylesheet" href="(?:[^"]*/)?layout\.css[^"]*">\n', "", shell)
         render(region, base, shell, "", catalog(region, base))
         for key in CATEGORIES:

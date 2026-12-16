@@ -18,10 +18,7 @@ document.querySelectorAll(".fabric-grid, .blog-grid, .service-grid").forEach((gr
 
 const cityDialog = document.querySelector("#city-dialog");
 const leadTemplate = document.querySelector("#lead-dialog-template");
-const phoneDialog = document.querySelector("#phone-dialog");
 const servicesDialog = document.querySelector("#services-dialog");
-const messengerDialog = document.querySelector("#messenger-dialog");
-const companyPhone = document.documentElement.dataset.companyPhone;
 
 const root = document.documentElement;
 document.addEventListener("pointerdown", () => root.removeAttribute("data-keyboard-input"), true);
@@ -30,11 +27,6 @@ document.addEventListener("click", (event) => {
   if (event.detail === 0) root.setAttribute("data-keyboard-input", "");
 }, true);
 
-const messengerContacts = {
-  max: { name: "MAX", url: "" },
-  telegram: { name: "Telegram", url: "" },
-  whatsapp: { name: "WhatsApp", url: "" }
-};
 const { leadTopic, leadWork } = document.body.dataset;
 const leadWorkForms = {
   upholstery: { cost: "перетяжки", consult: "перетяжке", discussion: "перетяжку" },
@@ -142,30 +134,6 @@ document.querySelectorAll("[data-open-city]").forEach((button) => {
     citySearch.value = "";
     filterCities();
     cityDialog.showModal();
-  });
-});
-document.querySelectorAll("[data-open-phone]").forEach((button) => {
-  if (companyPhone && button.querySelector("[data-phone-label]")) {
-    button.querySelector("[data-phone-label]").textContent = companyPhone;
-  }
-  button.addEventListener("click", () => {
-    if (companyPhone) {
-      window.location.href = "tel:" + companyPhone.replace(/[^+\d]/g, "");
-    } else {
-      phoneDialog.showModal();
-    }
-  });
-});
-document.querySelectorAll("[data-messenger]").forEach((button) => {
-  const contact = messengerContacts[button.dataset.messenger];
-  if (!contact.url) button.setAttribute("aria-haspopup", "dialog");
-  button.addEventListener("click", () => {
-    if (contact.url) {
-      window.location.href = contact.url;
-    } else {
-      messengerDialog.querySelector("h2").textContent = "Написать в " + contact.name;
-      messengerDialog.showModal();
-    }
   });
 });
 function openLead(action, service = "", details = "") {

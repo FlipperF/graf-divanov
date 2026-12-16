@@ -4,6 +4,16 @@ const projectScrollGuide = document.querySelector(".project-switch-guide");
 if (projectSwitch && projectScrollGuide) {
   const pageUrl = new URL(window.location.href);
   const projectButtons = [...projectSwitch.querySelectorAll("button")];
+  const currentCategory = projectSwitch.querySelector('a[aria-current="page"]');
+  let railWidth = projectSwitch.clientWidth;
+
+  function revealOption(option) {
+    if (!option || projectSwitch.scrollWidth <= projectSwitch.clientWidth) return;
+    const rail = projectSwitch.getBoundingClientRect();
+    const item = option.getBoundingClientRect();
+    const delta = Math.min(0, item.left - rail.left) || Math.max(0, item.right - rail.right);
+    if (delta) projectSwitch.scrollBy({ left: delta, behavior: "instant" });
+  }
 
   function updateProjectScrollGuide() {
     const { clientWidth, scrollWidth, scrollLeft } = projectSwitch;
@@ -17,9 +27,15 @@ if (projectSwitch && projectScrollGuide) {
   }
 
   projectSwitch.addEventListener("scroll", updateProjectScrollGuide, { passive: true });
-  const projectSwitchObserver = new ResizeObserver(updateProjectScrollGuide);
+  const projectSwitchObserver = new ResizeObserver(() => {
+    if (railWidth !== projectSwitch.clientWidth) {
+      railWidth = projectSwitch.clientWidth;
+      revealOption(currentCategory);
+    }
+    updateProjectScrollGuide();
+  });
   projectSwitchObserver.observe(projectSwitch);
-  projectButtons.forEach((button) => projectSwitchObserver.observe(button));
+  Array.from(projectSwitch.children).forEach((option) => projectSwitchObserver.observe(option));
 
   function selectProject(button) {
     projectButtons.forEach((item) => {
@@ -28,57 +44,55 @@ if (projectSwitch && projectScrollGuide) {
       document.getElementById(item.getAttribute("aria-controls")).hidden = !isSelected;
     });
 
-    if (projectSwitch.scrollWidth > projectSwitch.clientWidth) {
-      const rail = projectSwitch.getBoundingClientRect();
-      const selected = button.getBoundingClientRect();
-      const delta = Math.min(0, selected.left - rail.left) || Math.max(0, selected.right - rail.right);
-      if (delta) projectSwitch.scrollBy({ left: delta });
-    }
+    revealOption(button);
   }
   projectButtons.forEach((button) => {
     button.addEventListener("click", () => selectProject(button));
   });
   const requestedProject = projectButtons.find((button) => button.getAttribute("aria-controls") === pageUrl.searchParams.get("project"));
   if (requestedProject) selectProject(requestedProject);
+  revealOption(currentCategory);
+  updateProjectScrollGuide();
 }
 
 const projectLightbox = document.querySelector("#project-lightbox");
-const lightboxImage = projectLightbox.querySelector("img");
-const lightboxArrows = projectLightbox.querySelectorAll(".project-lightbox-arrow");
-let galleryImages = [];
-let galleryIndex = 0;
+if (projectLightbox) {
+  const lightboxImage = projectLightbox.querySelector("img");
+  const lightboxArrows = projectLightbox.querySelectorAll(".project-lightbox-arrow");
+  let galleryImages = [];
+  let galleryIndex = 0;
 
-function showProjectImage(index) {
-  galleryIndex = (index + galleryImages.length) % galleryImages.length;
-  const picture = galleryImages[galleryIndex];
-  lightboxImage.src = picture.querySelector("img").src;
-  lightboxImage.alt = picture.dataset.projectImage;
-}
+  function showProjectImage(index) {
+    galleryIndex = (index + galleryImages.length) % galleryImages.length;
+    const picture = galleryImages[galleryIndex];
+    lightboxImage.src = picture.querySelector("img").src;
+    lightboxImage.alt = picture.dataset.projectImage;
+  }
 
-document.querySelectorAll(".project-thumbnails").forEach((group) => {
-  const pictures = [...group.querySelectorAll("[data-project-image]")];
-  pictures.forEach((picture, index) => {
-    picture.addEventListener("click", () => {
-      galleryImages = pictures;
-      const heading = document.getElementById(group.getAttribute("aria-labelledby")) ||
-        group.closest(".project")?.querySelector("h2, h3");
-      projectLightbox.setAttribute("aria-label", heading?.textContent || "Фотографии проекта");
-      lightboxArrows.forEach((arrow) => { arrow.hidden = pictures.length < 2; });
-      showProjectImage(index);
-      projectLightbox.showModal();
+  document.querySelectorAll(".project-thumbnails").forEach((group) => {
+    const pictures = [...group.querySelectorAll("[data-project-image]")];
+    pictures.forEach((picture, index) => {
+      picture.addEventListener("click", () => {
+        galleryImages = pictures;
+        const heading = document.getElementById(group.getAttribute("aria-labelledby")) ||
+          group.closest(".project")?.querySelector("h2, h3");
+        projectLightbox.setAttribute("aria-label", heading?.textContent || "Фотографии проекта");
+        lightboxArrows.forEach((arrow) => { arrow.hidden = pictures.length < 2; });
+        showProjectImage(index);
+        projectLightbox.showModal();
+      });
     });
   });
-});
 
-projectLightbox.querySelector("[data-gallery-prev]").addEventListener("click", () => showProjectImage(galleryIndex - 1));
-projectLightbox.querySelector("[data-gallery-next]").addEventListener("click", () => showProjectImage(galleryIndex + 1));
-projectLightbox.addEventListener("click", (event) => {
-  if (event.target === projectLightbox) projectLightbox.close();
-});
-projectLightbox.addEventListener("keydown", (event) => {
-  if (galleryImages.length > 1 && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-    event.preventDefault();
-    showProjectImage(galleryIndex + (event.key === "ArrowLeft" ? -1 : 1));
-  }
-});
-
+  projectLightbox.querySelector("[data-gallery-prev]").addEventListener("click", () => showProjectImage(galleryIndex - 1));
+  projectLightbox.querySelector("[data-gallery-next]").addEventListener("click", () => showProjectImage(galleryIndex + 1));
+  projectLightbox.addEventListener("click", (event) => {
+    if (event.target === projectLightbox) projectLightbox.close();
+  });
+  projectLightbox.addEventListener("keydown", (event) => {
+    if (galleryImages.length > 1 && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      showProjectImage(galleryIndex + (event.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+}

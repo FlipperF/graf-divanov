@@ -10,27 +10,25 @@
 .work-banner .overview-intro h1 { max-width: 24ch; text-wrap: balance; }
 .work-banner .overview-intro p { max-width: 68ch; }
 
-.work-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: clamp(24px, 3vw, 46px);
-}
 .work-categories a {
   display: grid;
   place-items: center;
-  min-height: 46px;
-  padding: 8px 20px;
-  border: 1px solid var(--surface-line);
-  border-radius: 4px;
-  color: var(--wine);
-  font-weight: 650;
   text-decoration: none;
 }
 .work-categories a[aria-current="page"] {
   border-color: var(--wine);
   background: var(--wine);
   color: var(--paper);
+}
+@media (width > 640px) {
+  .work-categories { margin-bottom: clamp(24px, 3vw, 46px); }
+  .work-categories a {
+    min-height: 46px;
+    padding: 8px clamp(12px, 2.8vw, 20px);
+    background: transparent;
+    font-size: 1rem;
+    line-height: inherit;
+  }
 }
 .work-card { min-width: 0; }
 .work-card-cover { display: block; min-width: 0; }
@@ -197,6 +195,8 @@
   .work-gallery:not(.work-gallery-single, .work-gallery-pair) figure:first-child { grid-column: 1 / -1; }
   .work-gallery-single { grid-template-columns: minmax(0, 1fr); }
   .work-material-feature > img { height: min(52vw, 250px); min-height: 0; }
+}
+@media (640px < width <= 720px) {
   .work-categories a { padding-inline: 12px; }
 }
 @media (width <= 460px) {

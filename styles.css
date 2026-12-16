@@ -144,6 +144,7 @@ html:not([data-keyboard-input]) :where(button:not(:disabled), .button[href], .ra
 .rail-action .icon { width: clamp(23px, 1.9vw, 29px); height: clamp(23px, 1.9vw, 29px); }
 .rail-action-primary { background: var(--gold); }
 .rail-phone { display: grid; place-items: center; flex: 1 0 auto; align-self: stretch; padding: 8px 0; border: 0; background: transparent; font-size: clamp(.91rem, 1.17vw, 1.11rem); font-weight: 760; line-height: 1; }
+:is(.rail-phone, .phone-button) { text-decoration: none; }
 .rail-phone-content { display: grid; justify-items: center; gap: 7px; }
 .rail-phone [data-phone-label] { display: block; writing-mode: vertical-rl; white-space: nowrap; transform: rotate(180deg); }
 .rail-phone .icon { width: 18px; height: 18px; stroke-width: 1.8; transform: rotate(-45deg); }

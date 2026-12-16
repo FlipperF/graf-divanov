@@ -270,7 +270,8 @@ async function initPortfolioMap(section) {
     const { features, totals } = createDemoPoints(section);
     await startYandexMap(section, controls, demoKey, features, true);
     controls.showCounts(totals);
-    notice.textContent = "Тестовая карта · условные точки";
+    notice.hidden = true;
+    notice.textContent = "";
   } catch {
     notice.textContent = "Тестовые точки не загрузились. Открыта обзорная карта.";
   }
