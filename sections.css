@@ -655,9 +655,24 @@
 .fabric-visit h3 { color: var(--paper); }
 .fabric-visit p { max-width: none; margin-top: 6px; color: #f1e2d9; }
 .material-hero img { aspect-ratio: 1.3; }
+.material-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.velour-actions .button-outline,
+.project-copy .material-actions .button-outline {
+  border-color: rgb(251 247 240 / .42);
+  color: var(--paper);
+}
+.velour-actions .button-outline:hover,
+.project-copy .material-actions .button-outline:hover {
+  background: rgb(251 247 240 / .1);
+}
 .material-project { display: grid; align-items: center; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); margin-top: 24px; }
 .material-project img { aspect-ratio: 1.6; width: 100%; height: auto; object-fit: cover; border-radius: 7px; }
-.material-project .button { margin-top: 16px; }
+.material-project .material-actions { margin-top: 16px; }
 @media (max-width: 1270px) {
   .fabric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

@@ -44,6 +44,7 @@ if (projectSwitch && projectScrollGuide) {
 
 const projectLightbox = document.querySelector("#project-lightbox");
 const lightboxImage = projectLightbox.querySelector("img");
+const lightboxArrows = projectLightbox.querySelectorAll(".project-lightbox-arrow");
 let galleryImages = [];
 let galleryIndex = 0;
 
@@ -59,7 +60,10 @@ document.querySelectorAll(".project-thumbnails").forEach((group) => {
   pictures.forEach((picture, index) => {
     picture.addEventListener("click", () => {
       galleryImages = pictures;
-      projectLightbox.setAttribute("aria-label", group.closest(".project").querySelector("h2, h3").textContent);
+      const heading = document.getElementById(group.getAttribute("aria-labelledby")) ||
+        group.closest(".project")?.querySelector("h2, h3");
+      projectLightbox.setAttribute("aria-label", heading?.textContent || "Фотографии проекта");
+      lightboxArrows.forEach((arrow) => { arrow.hidden = pictures.length < 2; });
       showProjectImage(index);
       projectLightbox.showModal();
     });
@@ -72,7 +76,7 @@ projectLightbox.addEventListener("click", (event) => {
   if (event.target === projectLightbox) projectLightbox.close();
 });
 projectLightbox.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+  if (galleryImages.length > 1 && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
     event.preventDefault();
     showProjectImage(galleryIndex + (event.key === "ArrowLeft" ? -1 : 1));
   }

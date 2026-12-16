@@ -10,6 +10,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
+from portfolio_copy import PORTFOLIO_COPY
+
 
 SITE = Path(__file__).resolve().parents[1]
 REGIONAL_NAMES = {
@@ -39,6 +41,7 @@ class Category:
     name: str
     heading: str
     description: str
+    work_type: str
 
 
 @dataclass(frozen=True)
@@ -57,6 +60,13 @@ class Work:
     photos: tuple[tuple[str, str], ...]
     article: tuple[str, str]
     city: str | None = None
+    illustrated_before: bool = False
+    detail_photo_size: tuple[int, int] | None = None
+    case_heading: str = ""
+    before_angles: tuple[tuple[str, str], ...] = ()
+    illustrated_angles: tuple[tuple[str, str], ...] = ()
+    steps: tuple[tuple[str, str], ...] = ()
+    material_note: str = ""
 
     @property
     def path(self) -> str:
@@ -67,10 +77,17 @@ CATEGORIES = {
     "divany": Category(
         "Диваны", "Диваны до и после перетяжки",
         "Прямые диваны и модели с каретной стяжкой. Посмотрите, как меняется обивка и какие детали удаётся сохранить.",
+        "Перетяжка дивана",
     ),
     "kresla": Category(
         "Кресла", "Кресла до и после перетяжки",
         "Посмотрите на посадку новой ткани, форму подлокотников и швы на готовом кресле.",
+        "Перетяжка кресла",
+    ),
+    "izgolovya": Category(
+        "Изголовья", "Изголовья до и после перетяжки",
+        "Как меняется мягкое изголовье после замены обивки и как сохраняем форму панелей и швы.",
+        "Перетяжка изголовья",
     ),
 }
 
@@ -91,6 +108,17 @@ WORKS = (
          ("velour-case-settee-angle.webp", "Диван после перетяжки сбоку"),
          ("velour-case-settee-detail.webp", "Стяжка и подлокотник крупным планом")),
         CHANGE_COVER,
+        case_heading="Перетяжка дивана с каретной стяжкой",
+        before_angles=(
+            ("velour-case-settee-before-angle.webp", "Диван в голубой обивке вполоборота"),
+            ("velour-case-settee-before-side.webp", "Подлокотник и спинка до перетяжки"),
+        ),
+        steps=(
+            ("Сохранили рисунок стяжки", "При раскрое учли глубину складок и расположение пуговиц на спинке."),
+            ("Сшили новую обивку", "Из светло-серого велюра сделали детали для сиденья, спинки, подлокотников и основания."),
+            ("Собрали спинку", "Обтянули пуговицы той же тканью и восстановили рельеф стяжки."),
+        ),
+        material_note="На складках и выпуклых участках светло-серый ворс по-разному отражает свет. Это заметно на спинке и изгибах подлокотников.",
     ),
     Work(
         "kreslo-s-figurnymi-podlokotnikami", "kresla", "Кресло с фигурными подлокотниками",
@@ -104,6 +132,13 @@ WORKS = (
          ("velour-case-chair-front.webp", "Кресло после перетяжки спереди"),
          ("velour-case-chair-cushion.webp", "Подушка и детали обивки кресла")),
         PETS,
+        case_heading="Перетяжка кресла с фигурными подлокотниками",
+        before_angles=(("velour-case-chair-before-side.webp", "Кресло в сиреневой обивке сбоку"),),
+        steps=(
+            ("Повторили контур подлокотников", "Выкроили детали так, чтобы шов прошёл вдоль изгиба."),
+            ("Обновили обивку кресла", "Сшили детали для спинки, подлокотников и съёмной подушки сиденья."),
+        ),
+        material_note="Пыльно-розовый велюр выбрали для всего кресла, включая съёмную подушку. Оттенок и ворс хорошо видны на боковом фото.",
     ),
     Work(
         "pryamoy-divan-v-sero-bezhevom-velyure", "divany", "Прямой диван в серо-бежевом велюре",
@@ -116,6 +151,13 @@ WORKS = (
          ("company-straight-after.webp", "Диван в серо-бежевом велюре"),
          ("company-straight-side.webp", "Диван со стороны подлокотника")),
         COST,
+        case_heading="Перетяжка прямого дивана серо-бежевым велюром",
+        before_angles=(("company-straight-before-side.webp", "Прямой диван в коричневой обивке сбоку"),),
+        steps=(
+            ("Заменили потёртую ткань", "Перетянули основание, подлокотники и съёмные подушки."),
+            ("Восстановили кант", "Повторили окантовку по краям съёмных подушек."),
+        ),
+        material_note="Серо-бежевый велюр использовали и на основании, и на съёмных подушках. На боковом ракурсе видны фактура ткани и линия канта.",
     ),
     Work(
         "chesterfield-v-zelenoy-ekokozhe", "divany", "Диван «Честерфилд» в зелёной экокоже",
@@ -128,6 +170,79 @@ WORKS = (
          ("company-chesterfield-after.webp", "«Честерфилд» в зелёной экокоже"),
          ("company-chesterfield-detail.webp", "Стяжка и подлокотник «Честерфилда»")),
         CHANGE_COVER,
+        case_heading="Перетяжка дивана «Честерфилд» зелёной экокожей",
+        illustrated_angles=(("company-chesterfield-before-illustration.webp", "Потёртая обивка и правый подлокотник крупным планом"),),
+        steps=(
+            ("Заменили потрескавшуюся обивку", "Перетянули сиденье, спинку и закруглённые подлокотники."),
+            ("Повторили стяжку", "Сохранили рисунок складок и рельеф спинки."),
+        ),
+        material_note="Изумрудную экокожу использовали для всей обивки. На крупном плане можно рассмотреть её поверхность и складки вокруг пуговиц.",
+    ),
+    Work(
+        "uglovoy-divan-v-dvuh-ottenkah", "divany", "Угловой диван в двух оттенках",
+        "Угловой диван", "Велюр двух оттенков", "velour", "quiz-fabric-velour.webp",
+        "Нужно было обновить обивку углового дивана.",
+        "Перетянули сиденья и спинку светло-серым велюром, а основание и боковины — тёмным.",
+        "Для углового дивана подобрали два оттенка велюра. Светлый отвели для сидений и спинки, тёмный — для основания и боковин.",
+        "Угловой диван перетянули двумя оттенками велюра. Светлая обивка выделяет сиденья и спинку, тёмная подчёркивает контур дивана.",
+        (("project-sofa-before.webp", "Угловой диван до перетяжки"),
+         ("project-sofa-after.webp", "Угловой диван после перетяжки"),
+         ("project-sofa-side.webp", "Угловой диван сбоку"),
+         ("project-sofa-detail.webp", "Сиденья и правый подлокотник крупным планом")),
+        CHANGE_COVER,
+        illustrated_before=True,
+        detail_photo_size=(1200, 900),
+        case_heading="Перетяжка углового дивана велюром двух оттенков",
+        illustrated_angles=(("project-sofa-before-illustration.webp", "Угловая секция и потёртое сиденье сбоку"),),
+        steps=(
+            ("Подобрали два оттенка", "Светло-серый велюр выбрали для сидений и спинки, тёмный — для основания и боковин."),
+            ("Обновили обивку секций", "Перетянули сиденья, спинку и подлокотники. Стык двух тканей виден на фото правого подлокотника."),
+        ),
+        material_note="Сочетание двух оттенков подчёркивает границу между сиденьями и основанием. На крупном плане можно сравнить обе ткани рядом.",
+    ),
+    Work(
+        "kreslo-v-terrakotovoy-tkani", "kresla", "Домашнее кресло в терракотовой ткани",
+        "Кресло", "Терракотовая рогожка", "matting", "quiz-fabric-matting.webp",
+        "Ткань на сиденье и спинке потёрлась.",
+        "Заменили обивку на терракотовую рогожку. Сохранили деревянные подлокотники и форму подушек.",
+        "Потёртости были на сиденье и спинке. Для этих деталей выбрали рогожку терракотового оттенка.",
+        "Перетянули сиденье и спинку, сохранив деревянные подлокотники и форму подушек. На крупном плане видно, как шов сиденья подходит к подлокотнику.",
+        (("project-chair-before-phone.webp", "Кресло до перетяжки"),
+         ("service-chair-phone.webp", "Кресло в терракотовой рогожке"),
+         ("project-chair-side.webp", "Кресло после перетяжки сбоку"),
+         ("project-chair-detail.webp", "Шов сиденья и деревянный подлокотник")),
+        COST,
+        illustrated_before=True,
+        detail_photo_size=(1200, 900),
+        case_heading="Перетяжка домашнего кресла терракотовой рогожкой",
+        illustrated_angles=(("project-chair-before-illustration.webp", "Потёртый кант сиденья и деревянный подлокотник"),),
+        steps=(
+            ("Обновили сиденье и спинку", "Заменили потёртую ткань рогожкой терракотового оттенка."),
+            ("Сохранили форму кресла", "Повторили форму подушек и оставили деревянные подлокотники."),
+        ),
+        material_note="У терракотовой рогожки заметно переплетение нитей. Фактуру можно рассмотреть на шве рядом с деревянным подлокотником.",
+    ),
+    Work(
+        "svetloe-izgolove-s-vertikalnymi-shvami", "izgolovya", "Светлое изголовье с вертикальными швами",
+        "Мягкое изголовье", "Светлый шенилл", "chenille", "quiz-fabric-chenille.webp",
+        "Нужно было заменить тёмную обивку и сохранить отделку изголовья.",
+        "Перетянули все панели светлым шениллом, сохранили вертикальные швы и отделку по краю.",
+        "Тёмную обивку решили заменить светлой. При раскрое нужно было сохранить форму панелей и повторить расположение вертикальных швов.",
+        "Обновили обивку всех панелей изголовья. На фото крупным планом видны фактура шенилла, вертикальные швы и отделка по краю.",
+        (("project-bed-before-phone.webp", "Изголовье до перетяжки"),
+         ("service-bed-phone.webp", "Кровать со светлым мягким изголовьем"),
+         ("project-bed-side.webp", "Изголовье после перетяжки сбоку"),
+         ("project-bed-detail.webp", "Фактура и вертикальные швы изголовья")),
+        COST,
+        illustrated_before=True,
+        detail_photo_size=(1200, 900),
+        case_heading="Перетяжка мягкого изголовья светлым шениллом",
+        illustrated_angles=(("project-bed-before-illustration.webp", "Швы тёмного изголовья и закруглённый край"),),
+        steps=(
+            ("Обновили все панели", "Для каждой панели сшили новую обивку из светлого шенилла."),
+            ("Повторили швы и отделку", "Сохранили расположение вертикальных швов и отделку по внешнему краю."),
+        ),
+        material_note="Светлый шенилл использовали на всех панелях. Фактура ткани и вертикальные швы видны на фотографии крупным планом.",
     ),
 )
 
@@ -222,13 +337,7 @@ def card(work: Work, region: str, origin: str, priority: bool = False) -> str:
 
 def map_view(region: str) -> tuple[str, str, int]:
     _, latitude, longitude, zoom = MAP_LOCATIONS[region]
-    longitude_span = .25 if region == "moskva" else .09
-    latitude_span = .10 if region == "moskva" else .038
-    bbox = "%2C".join(f"{value:.5f}" for value in (
-        longitude - longitude_span, latitude - latitude_span,
-        longitude + longitude_span, latitude + latitude_span,
-    ))
-    widget = f"https://www.openstreetmap.org/export/embed.html?bbox={bbox}&amp;layer=mapnik"
+    widget = f"https://yandex.ru/map-widget/v1/?ll={longitude}%2C{latitude}&amp;z={zoom}&amp;l=map"
     return widget, f"{latitude},{longitude}", zoom
 
 
@@ -251,9 +360,10 @@ def map_section(region: str, origin: str) -> str:
         work.path.rstrip("/"): {
             "title": work.title,
             "url": relative(portfolio_path(region, work.path), origin),
+            "workType": CATEGORIES[work.category].work_type,
         } for work in WORKS
     }
-    # Keep case titles and links in the page so new points only need their case ID.
+    # Keep shared project details on the page and per-point addresses in map-points.json.
     project_data = json.dumps(projects, ensure_ascii=False).replace("<", "\\u003c")
     return f'''<section class="section work-map" data-section-tone="surface" aria-labelledby="work-map-title">
   <div class="shell work-map-layout" data-work-map data-source="{relative("portfolio/map-points.json", origin)}">
@@ -287,76 +397,46 @@ def map_section(region: str, origin: str) -> str:
 
 def portfolio_seo(region: str, origin: str, category: str = "", work: Work | None = None) -> str:
     _, place = REGIONAL_NAMES[region]
-    if category == "divany":
-        subject = "диванов"
-        intro = (
-            f"Перетягиваем диваны в {place}. Если износились только подушки или подлокотники, "
-            "обсудим частичную замену ткани. Если сиденье просело или диван заедает при раскладывании, "
-            "мастер при осмотре проверит наполнитель и механизм."
-        )
-        tips = (
-            "Сфотографируйте диван целиком, затем отдельно снимите потёртости, швы и повреждённые места.",
-            "Если диван раскладывается, покажите его в разложенном виде и опишите, где заедает механизм.",
-            "Отметьте, какие части нужно обновить: одну секцию, съёмные подушки, подлокотники или весь диван.",
-        )
-        photo = ("velour-case-settee-detail.webp", "Стяжка и подлокотник дивана после перетяжки", 1280, 960)
-    elif category == "kresla":
-        subject = "кресел"
-        intro = (
-            f"Перетягиваем кресла в {place}. На осмотре проверим, можно ли сохранить подлокотники, "
-            "ножки и форму сиденья. Образец ткани можно приложить к спинке и изгибам, чтобы сравнить цвет при вашем освещении."
-        )
-        tips = (
-            "Снимите кресло спереди и сбоку, чтобы было видно форму спинки и подлокотников.",
-            "Покажите потёртости крупным планом и скажите, если сиденье стало слишком мягким.",
-            "Уточните, хотите ли сохранить кант, пуговицы или деревянные детали.",
-        )
-        photo = ("velour-case-chair-cushion.webp", "Обивка кресла и декоративная подушка после перетяжки", 960, 1280)
-    else:
-        subject = "мебели"
-        intro = (
-            f"Фабрика «Граф Диванов» перетягивает и ремонтирует мебель в {place}. По фото до и после "
-            "можно рассмотреть цвет обивки, швы, кант и форму подушек. Если нашли похожую "
-            "работу, покажите её дизайнеру на выезде."
-        )
-        tips = (
-            "Сфотографируйте мебель целиком, а потёртости, разрывы и повреждённые швы снимите вблизи.",
-            "Примерно измерьте мебель. Для углового дивана укажите длину каждой стороны.",
-            "Отметьте, если сиденье просело, каркас скрипит или механизм заедает при раскладывании.",
-        )
-        photo = ("velour-case-settee-detail.webp", "Стяжка и швы дивана после перетяжки", 1280, 960)
-
+    copy = PORTFOLIO_COPY[work.slug if work else category]
+    photo = {
+        "divany": ("velour-case-settee-detail.webp", "Стяжка и подлокотник дивана после перетяжки", 1280, 960),
+        "kresla": ("velour-case-chair-cushion.webp", "Обивка кресла и декоративная подушка после перетяжки", 960, 1280),
+        "izgolovya": ("project-bed-detail.webp", "Фактура и швы мягкого изголовья", 1200, 900),
+        "": ("velour-case-settee-detail.webp", "Стяжка и швы дивана после перетяжки", 1280, 960),
+    }[category]
+    if work:
+        photo = (*work.photos[-1], *(work.detail_photo_size or photo[2:]))
+    image, alt, width, height = photo
     material = page_url(f"materials/{work.material}/" if work else "fabrics/", region, origin)
     fabric_label = work.fabric if work else "Виды мебельной обивки"
-    if work:
-        photo = (*work.photos[-1], *photo[2:])
-        intro += f' <a class="underlined" href="{material}">{escape(fabric_label)}</a> — материал, использованный в этой работе.'
-    article_slug, article_label = work.article if work else COST
+    category_article = {"divany": CHANGE_COVER, "kresla": PETS}
+    article_slug, article_label = work.article if work else category_article.get(category, COST)
     article = page_url(f"articles/{article_slug}/", region, origin)
     prices = page_url("service/#service-prices", region, origin)
-    image, alt, width, height = photo
-    list_items = "\n".join(f"          <li>{escape(tip)}</li>" for tip in tips)
+    list_items = "\n".join(f"          <li>{escape(item)}</li>" for item in copy.checklist)
+    details = "\n        ".join(
+        f"<h3>{escape(title)}</h3>\n        <p>{escape(paragraph.format(place=place))}</p>"
+        for title, paragraph in copy.details
+    )
     return f'''<section class="seo-band work-seo" data-section-tone="surface-soft" aria-labelledby="seo-title">
   <div class="shell section seo-copy">
     <div class="seo-copy-intro">
-      <h2 id="seo-title" tabindex="-1">Перетяжка {subject} в {place}</h2>
+      <h2 id="seo-title" tabindex="-1">Перетяжка {escape(copy.subject)} в {escape(place)}</h2>
       <div class="seo-copy-teaser">
-        <p>{intro}</p>
+        <p>{escape(copy.intro.format(place=place))}</p>
       </div>
     </div>
     <div class="seo-copy-continuation" id="seo-continuation" inert>
       <div class="seo-copy-expanded">
         <img class="seo-copy-photo" src="{asset(image, origin)}" width="{width}" height="{height}" alt="{escape(alt)}" loading="lazy" decoding="async">
-        <h3 tabindex="-1">Что подготовить к осмотру</h3>
+        <h3 tabindex="-1">{escape(copy.checklist_title)}</h3>
         <ul>
 {list_items}
         </ul>
-        <h3>Как выбираем ткань и считаем стоимость</h3>
-        <p>Дизайнер привезёт образцы. Приложите их к мебели при дневном свете и под лампой. Расчёт зависит от расхода ткани, числа деталей и ремонта, который потребуется после осмотра.</p>
-        <p><a class="underlined" href="{material}">{escape(fabric_label)}</a> и <a class="underlined" href="{prices}">цены на работы</a> помогут подготовиться к встрече.</p>
-        <h3>Как заказать перетяжку</h3>
-        <p>Оставьте заявку в форме ниже. Договоримся о бесплатном выезде дизайнера в {place}, а после осмотра обсудим состав работ, цену и время вывоза мебели.</p>
-        <p><a class="underlined" href="{article}">{escape(article_label)}</a></p>
+        {details}
+        <p><a class="underlined" href="{material}">{escape(fabric_label)}</a> ·
+          <a class="underlined" href="{prices}">Цены на работы</a> ·
+          <a class="underlined" href="{article}">{escape(article_label)}</a></p>
       </div>
     </div>
     <button class="seo-copy-toggle" type="button" aria-controls="seo-continuation" aria-expanded="false">
@@ -367,11 +447,11 @@ def portfolio_seo(region: str, origin: str, category: str = "", work: Work | Non
 
 
 def catalog(region: str, origin: str, key: str = "") -> tuple[str, str, str]:
-    _, place = REGIONAL_NAMES[region]
     category = CATEGORIES.get(key)
+    copy = PORTFOLIO_COPY[key]
     title = category.heading if category else "Выполненные работы"
     intro = category.description if category else (
-        "Диваны и кресла до и после перетяжки. В каждой работе — фотографии, выбранная обивка и описание того, что изменилось."
+        "Диваны, кресла и мягкие изголовья после перетяжки. Посмотрите фотографии, выбранную обивку и описание каждой работы."
     )
     selected = [work for work in WORKS if not key or work.category == key]
     cards = "\n".join(card(work, region, origin, index == 0) for index, work in enumerate(selected))
@@ -388,8 +468,8 @@ def catalog(region: str, origin: str, key: str = "") -> tuple[str, str, str]:
     </div>
     <section class="fabric-visit" aria-labelledby="work-visit-title">
       <div>
-        <h3 id="work-visit-title">Обсудите перетяжку своей мебели</h3>
-        <p>Покажите дизайнеру свою мебель. Он привезёт образцы, осмотрит обивку и рассчитает стоимость работ.</p>
+        <h3 id="work-visit-title">{escape(copy.visit_title)}</h3>
+        <p>{escape(copy.visit_text)}</p>
       </div>
       {lead("Перетяжка мебели")}
     </section>
@@ -398,26 +478,21 @@ def catalog(region: str, origin: str, key: str = "") -> tuple[str, str, str]:
     return f"{title} — Граф Диванов", intro, content + "\n" + portfolio_seo(region, origin, key)
 
 
-def photo_gallery(work: Work, origin: str) -> str:
-    before, after = work.photos[:2]
-    thumbs = "\n".join(
-        f'''<button class="project-thumbnail" type="button" aria-controls="project-lightbox" aria-haspopup="dialog"
-            aria-label="Открыть фото. {escape(label)}" data-project-image="{escape(label)}">
+def photo_gallery(photos: tuple[tuple[str, str], ...], origin: str, heading_id: str) -> str:
+    figures = []
+    for image, label in photos:
+        figures.append(f'''<figure>
+        <button class="project-thumbnail" type="button" aria-controls="project-lightbox" aria-haspopup="dialog"
+            aria-label="Открыть изображение. {escape(label)}" data-project-image="{escape(label)}">
           <img src="{asset(image, origin)}" alt="" loading="lazy" decoding="async">
-        </button>''' for image, label in work.photos
-    )
-    return f'''<div class="work-case-photos project-media">
-    <div class="comparison" style="--split: 50%">
-      <img src="{asset(after[0], origin)}" alt="{escape(after[1])}" fetchpriority="high" decoding="async">
-      <img class="comparison-before" src="{asset(before[0], origin)}" alt="{escape(before[1])}" decoding="async">
-      <span class="side-label side-before">До</span><span class="side-label side-after">После</span>
-      <span class="comparison-divider" aria-hidden="true"><span><svg class="icon"><use href="#gd-icon-compare"></use></svg></span></span>
-      <input type="range" min="0" max="100" value="50" aria-label="Сравнить мебель до и после перетяжки">
-    </div>
-    <div class="project-thumbnails work-case-thumbnails" role="group" aria-label="Фото этой работы">
-      {thumbs}
-    </div>
-  </div>'''
+        </button>
+        <figcaption>{escape(label)}</figcaption>
+      </figure>''')
+    gallery_size = {1: " work-gallery-single", 2: " work-gallery-pair"}.get(len(photos), "")
+    gallery_markup = "\n".join(figures)
+    return f'''<div class="project-thumbnails work-gallery{gallery_size}" role="group" aria-labelledby="{heading_id}">
+      {gallery_markup}
+    </div>'''
 
 
 LIGHTBOX = '''<dialog aria-label="Фотографии проекта" class="dialog project-lightbox" id="project-lightbox">
@@ -429,55 +504,83 @@ LIGHTBOX = '''<dialog aria-label="Фотографии проекта" class="di
 
 
 def case(work: Work, region: str, origin: str) -> tuple[str, str, str]:
-    _, place = REGIONAL_NAMES[region]
+    copy = PORTFOLIO_COPY[work.slug]
     category = CATEGORIES[work.category]
     parents = (("Выполненные работы", ""), (category.name, f"{work.category}/"))
     material_url = page_url(f"materials/{work.material}/", region, origin)
-    article_url = page_url(f"articles/{work.article[0]}/", region, origin)
     related = sorted(
         (item for item in WORKS if item != work),
         key=lambda item: (item.category != work.category, item.material != work.material),
     )[:3]
     cards = "\n".join(card(item, region, origin) for item in related)
-    content = f'''{hero(work.title, work.summary, region, origin, parents, work.photos[1][0])}
-<section class="section work-detail" data-section-tone="surface" aria-labelledby="work-detail-title">
+    heading = work.case_heading or work.title
+    before_photos = (work.photos[0], *work.before_angles, *work.illustrated_angles)
+    before_description = work.before
+    if work.illustrated_before:
+        before_description += " Вид до перетяжки воссоздан по имеющимся материалам."
+    elif work.illustrated_angles:
+        before_description += " Дополнительный ракурс воссоздан по архивному снимку."
+    steps = "\n".join(
+        f'<li><span class="work-case-step-number" aria-hidden="true">{number:02}</span>'
+        f'<h3>{escape(title)}</h3><p>{escape(description)}</p></li>'
+        for number, (title, description) in enumerate(work.steps, start=1)
+    )
+    content = f'''{hero(heading, work.summary, region, origin, parents, work.photos[1][0])}
+<section class="section work-case-specifications" data-section-tone="surface" aria-labelledby="work-detail-title">
   <div class="shell">
-    <article class="project work-case">
-      {photo_gallery(work, origin)}
-      <div class="project-copy work-case-facts">
-        <h2 id="work-detail-title">О работе</h2>
-        <dl class="project-details">
-          <div><dt>Тип мебели</dt><dd>{escape(work.furniture)}</dd></div>
-          <div><dt>Город заказа</dt><dd>{escape(work.city or 'Не указан в архиве')}</dd></div>
-          <div class="work-case-wide"><dt>Проблема</dt><dd>{escape(work.problem)}</dd></div>
-          <div class="work-case-wide">
-            <dt>Новая обивка</dt>
-            <dd><a class="project-fabric underlined" href="{material_url}">
-              <img src="{asset(work.swatch, origin)}" alt="" width="46" height="46" loading="lazy">
-              <span>{escape(work.fabric)}</span>
-            </a></dd>
-          </div>
-        </dl>
-        {lead(work.furniture)}
+    <h2 id="work-detail-title">Характеристики работы</h2>
+    <dl class="work-specifications">
+      <div><dt>Тип мебели</dt><dd>{escape(work.furniture)}</dd></div>
+      <div><dt>Город заказа</dt><dd>{escape(work.city or 'Не указан в архиве')}</dd></div>
+      <div><dt>Проблема</dt><dd>{escape(work.problem)}</dd></div>
+      <div>
+        <dt>Материал обивки</dt>
+        <dd><a class="work-card-fabric underlined" href="{material_url}">
+          <img src="{asset(work.swatch, origin)}" alt="" width="34" height="34" loading="lazy">
+          {escape(work.fabric)}
+        </a></dd>
       </div>
-    </article>
-    <div class="work-story">
-      <article class="work-story-copy">
-        <h2>Как перетянули мебель</h2>
-        <h3>До перетяжки</h3>
-        <p>{escape(work.before)}</p>
-        <h3>Что сделали</h3>
-        <p>{escape(work.result)}</p>
-      </article>
-      <aside class="work-article">
-        <h3>Полезная статья</h3>
-        <a class="underlined" href="{article_url}">{escape(work.article[1])}</a>
-      </aside>
+    </dl>
+  </div>
+</section>
+<section class="section work-case-before" data-section-tone="surface" aria-labelledby="work-before-title">
+  <div class="shell">
+    <div class="section-heading">
+      <h2 id="work-before-title">До перетяжки</h2>
+      <p class="section-subtitle">{escape(before_description)}</p>
+    </div>
+    {photo_gallery(before_photos, origin, "work-before-title")}
+  </div>
+</section>
+<section class="section work-case-after" data-section-tone="surface-soft" aria-labelledby="work-after-title">
+  <div class="shell">
+    <div class="section-heading">
+      <h2 id="work-after-title">Что сделали</h2>
+      <p class="section-subtitle">{escape(work.result)}</p>
+    </div>
+    <ol class="work-case-steps" role="list">
+      {steps}
+    </ol>
+    {photo_gallery(work.photos[1:], origin, "work-after-title")}
+  </div>
+</section>
+<section class="section work-case-material" data-section-tone="surface" aria-labelledby="work-material-title">
+  <div class="shell">
+    <div class="section-heading">
+      <h2 id="work-material-title">Материал обивки</h2>
+    </div>
+    <div class="work-material-feature">
+      <img src="{asset(work.swatch, origin)}" alt="{escape(work.fabric)}" loading="lazy" decoding="async">
+      <div>
+        <h3>{escape(work.fabric)}</h3>
+        <p>{escape(work.material_note)}</p>
+        <a class="button button-outline" href="{material_url}">Подробнее о материале</a>
+      </div>
     </div>
     <section class="fabric-visit" aria-labelledby="work-visit-title">
       <div>
-        <h3 id="work-visit-title">Нужна перетяжка в {place}?</h3>
-        <p>Покажите дизайнеру свою мебель. Он привезёт образцы тканей и рассчитает стоимость работ после осмотра.</p>
+        <h3 id="work-visit-title">{escape(copy.visit_title)}</h3>
+        <p>{escape(copy.visit_text)}</p>
       </div>
       {lead(work.furniture)}
     </section>
@@ -496,7 +599,7 @@ def case(work: Work, region: str, origin: str) -> tuple[str, str, str]:
   </div>
 </section>'''
     seo = portfolio_seo(region, origin, work.category, work)
-    return f"{work.title} — портфолио «Граф Диванов»", work.summary, content + "\n" + seo
+    return f"{heading} — портфолио «Граф Диванов»", work.summary, content + "\n" + seo
 
 
 def rebase_links(shell: str, origin: str, base: str) -> str:
@@ -539,12 +642,13 @@ def render(region: str, base: str, shell: str, suffix: str,
         page, count=1,
     )
     page = re.sub(r'<meta name="keywords" content="[^"]*">\n', "", page, count=1)
-    styles = f'<link rel="stylesheet" href="{relative("portfolio/layout.css", origin)}?v=portfolio-map-demo">\n'
+    layout_version = "portfolio-case-captions-4" if has_gallery else "portfolio-yandex-v2-0-1"
+    styles = f'<link rel="stylesheet" href="{relative("portfolio/layout.css", origin)}?v={layout_version}">\n'
     styles += f'<script defer src="{relative("seo-copy.js", origin)}?v=initially-collapsed"></script>\n'
     if not suffix:
-        styles += f'<script defer src="{relative("portfolio/map.js", origin)}?v=work-map-demo"></script>\n'
+        styles += f'<script defer src="{relative("portfolio/map.js", origin)}?v=work-map-yandex-v2-0-2"></script>\n'
     if has_gallery:
-        styles += f'<script defer src="{relative("portfolio.js", origin)}?v=case-gallery"></script>\n'
+        styles += f'<script defer src="{relative("portfolio.js", origin)}?v=case-captions"></script>\n'
     page = page.replace("</head>", styles + "</head>", 1)
     page = page.replace('<main id="main"></main>', f'<main id="main">\n{body}\n</main>', 1)
     destination = SITE / origin / "index.html"

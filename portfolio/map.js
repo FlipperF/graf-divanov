@@ -88,55 +88,21 @@ function normalizeCityName(value) {
   return value.normalize("NFC").toLocaleLowerCase("ru").replace(/ё/g, "е").replace(/[\s-]+/g, " ").trim();
 }
 
-async function createWorkMap(section, controls) {
-  const response = await fetch(section.dataset.source);
-  if (!response.ok) return;
 
-  const { apiKey, points, cityTotals } = await response.json();
-  if (cityTotals) controls.showCounts(cityTotals);
-  if (!apiKey || !Array.isArray(points)) return;
-
+function productionFeatures(section, points) {
   const projects = JSON.parse(section.querySelector("[data-work-map-projects]").textContent);
-  const features = points.flatMap((point, index) => {
+  return points.flatMap((point, index) => {
     if (!point || !Object.hasOwn(projects, point.caseId) || !validCoordinates(point.coordinates)) return [];
-    const { caseId, coordinates } = point;
-
-    const { title, url } = projects[caseId];
-    const link = document.createElement("a");
-    link.href = url;
-    link.textContent = title;
     return [{
       type: "Feature",
-      id: index,
-      geometry: { type: "Point", coordinates },
-      properties: { balloonContentBody: link.outerHTML },
+      id: String(index),
+      geometry: { type: "Point", coordinates: point.coordinates },
+      properties: {
+        ...projects[point.caseId],
+        address: typeof point.address === "string" ? point.address.trim() : "",
+      },
     }];
   });
-
-  const ymaps = await loadYandexMaps(apiKey);
-  const container = section.querySelector(".work-map-interactive");
-  const city = controls.selected();
-  container.hidden = false;
-  try {
-    const map = new ymaps.Map(container, {
-      center: coordinates(city),
-      zoom: Number(city.dataset.zoom),
-      controls: ["zoomControl", "fullscreenControl"],
-    });
-    map.behaviors.disable("scrollZoom");
-    const manager = new ymaps.ObjectManager({ clusterize: true, gridSize: 64 });
-    manager.objects.options.set("preset", "islands#darkOrangeDotIcon");
-    manager.clusters.options.set("preset", "islands#darkOrangeClusterIcons");
-    manager.add({ type: "FeatureCollection", features });
-    map.geoObjects.add(manager);
-    controls.useMap((nextCity) => {
-      map.balloon.close();
-      map.setCenter(coordinates(nextCity), Number(nextCity.dataset.zoom));
-    });
-  } catch (error) {
-    container.hidden = true;
-    throw error;
-  }
 }
 
 function validCoordinates(point) {
@@ -144,36 +110,174 @@ function validCoordinates(point) {
     point.every(Number.isFinite) && Math.abs(point[0]) <= 90 && Math.abs(point[1]) <= 180;
 }
 
+function isBrowserKey(value) {
+  return typeof value === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
+}
+
 function loadYandexMaps(key) {
   return new Promise((resolve, reject) => {
-    const api = new URL("https://api-maps.yandex.ru/2.1/");
-    api.search = new URLSearchParams({ apikey: key, lang: "ru_RU" });
+    const api = new URL("https://api-maps.yandex.ru/2.0/");
+    api.search = new URLSearchParams({ apikey: key, load: "package.full", lang: "ru-RU" });
     const script = document.createElement("script");
     script.src = api.href;
+
+    const timer = setTimeout(() => {
+      script.remove();
+      reject(new Error("Map API did not respond"));
+    }, 12000);
+
+    const fail = () => {
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error("Map API unavailable"));
+    };
+    script.onerror = fail;
     script.onload = () => {
-      if (!window.ymaps) {
-        reject(new Error("Yandex Maps API is unavailable"));
+      const maps = window.ymaps;
+      if (!maps) {
+        fail();
         return;
       }
-      window.ymaps.ready(() => resolve(window.ymaps), reject);
+      maps.ready(() => {
+        clearTimeout(timer);
+        resolve(maps);
+      }, fail);
     };
-    script.onerror = reject;
     document.head.append(script);
   });
 }
 
-if (workMap) {
-  const controls = bindCityControls(workMap);
-  const isDemo = new URLSearchParams(location.search).get("map-demo") === "1";
-  if (isDemo) {
-    import("./map-demo.js?v=1").then(({ createDemoMap }) => createDemoMap(workMap, controls)).catch(() => {
-      const notice = workMap.querySelector(".work-map-demo-notice");
-      notice.textContent = "Тестовые точки не загрузились";
-      notice.hidden = false;
-    });
-  } else {
-    createWorkMap(workMap, controls).catch(() => {
-      // The embedded area map remains available without the project layer.
-    });
+function pointContent(feature) {
+  const { address, workType, title, url } = feature.properties;
+  const content = document.createDocumentFragment();
+  const details = document.createElement("dl");
+  details.className = "work-map-point-details";
+  for (const [label, value] of [["Адрес", address || "Не указан"], ["Тип работ", workType]]) {
+    const group = document.createElement("div");
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    group.append(term, description);
+    details.append(group);
   }
+  content.append(details);
+  if (url) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = title;
+    content.append(link);
+  }
+  const balloon = document.createElement("div");
+  balloon.className = "demo-cluster-popup";
+  balloon.append(content);
+  return balloon.outerHTML;
+}
+
+async function startYandexMap(section, controls, apiKey, features, isDemo) {
+  const maps = await loadYandexMaps(apiKey);
+  const city = controls.selected();
+  const container = section.querySelector(".work-map-interactive");
+  container.hidden = false;
+  let map;
+  try {
+    const overview = isDemo && city.dataset.city === "moskva";
+    map = new maps.Map(container, {
+      center: overview ? [56.04, 37.82] : coordinates(city),
+      zoom: overview ? 9 : Number(city.dataset.zoom),
+      type: "yandex#map",
+    }, { balloonAutoPan: false });
+    map.controls.add("zoomControl", { top: 10, right: 10 });
+    map.behaviors.disable("scrollZoom");
+
+    function iconLayout(markup, radius) {
+      return maps.templateLayoutFactory.createClass(markup, {
+        getShape() {
+          const bounds = [[-radius, -radius], [radius, radius]];
+          return new maps.shape.Rectangle(new maps.geometry.pixel.Rectangle(bounds));
+        },
+      });
+    }
+
+    const pointIcon = iconLayout('<span class="demo-map-point"></span>', 8);
+    const clusterIcon = iconLayout('<span class="demo-map-cluster">$[properties.geoObjects.length]</span>', 21);
+    const markers = features.map((feature) => {
+      const caption = document.createElement("span");
+      caption.textContent = feature.properties.address || feature.properties.title;
+      const position = feature.geometry.coordinates;
+      const balloonContent = pointContent(feature);
+      const marker = new maps.Placemark(position, {
+        hintContent: caption.innerHTML,
+        clusterCaption: caption.innerHTML,
+        balloonContentBody: balloonContent,
+      }, {
+        iconLayout: pointIcon,
+        hasBalloon: false,
+      });
+      marker.events.add("click", () => {
+        map.balloon.open(position, { contentBody: balloonContent }, { autoPan: false });
+      });
+      return marker;
+    });
+    const clusterer = new maps.Clusterer({
+      gridSize: 64,
+      clusterIconLayout: clusterIcon,
+      clusterDisableClickZoom: false,
+      clusterHideIconOnBalloonOpen: false,
+      balloonAutoPan: false,
+      clusterBalloonAutoPan: false,
+    });
+    clusterer.add(markers);
+    map.geoObjects.add(clusterer);
+
+    controls.useMap((nextCity) => {
+      map.balloon.close();
+      map.setCenter(coordinates(nextCity), Number(nextCity.dataset.zoom), { duration: 200 });
+    });
+  } catch (error) {
+    map?.destroy();
+    container.hidden = true;
+    throw error;
+  }
+}
+
+async function initPortfolioMap(section) {
+  const controls = bindCityControls(section);
+  const response = await fetch(section.dataset.source);
+  const { apiKey, points = [], cityTotals } = response.ok ? await response.json() : {};
+  const isLocal = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+  const hasPublicKey = isBrowserKey(apiKey);
+  const isDemo = isLocal && (!hasPublicKey || new URLSearchParams(location.search).get("map-demo") === "1");
+  if (!isDemo) {
+    if (cityTotals) controls.showCounts(cityTotals);
+    if (hasPublicKey) await startYandexMap(section, controls, apiKey, productionFeatures(section, points), false);
+    return;
+  }
+
+  const notice = section.querySelector(".work-map-demo-notice");
+  notice.hidden = false;
+  notice.textContent = "Загружаем Яндекс Карты";
+  const localKey = await fetch(new URL("map-local.json", response.url), { cache: "no-store" })
+    .then(async (config) => config.ok ? (await config.json()).apiKey : undefined)
+    .catch(() => undefined);
+  const demoKey = isBrowserKey(localKey) ? localKey : apiKey;
+  if (!isBrowserKey(demoKey)) {
+    notice.textContent = "Тестовые точки недоступны. Открыта обзорная карта.";
+    return;
+  }
+  try {
+    const { createDemoPoints } = await import("./map-demo.js?v=5");
+    const { features, totals } = createDemoPoints(section);
+    await startYandexMap(section, controls, demoKey, features, true);
+    controls.showCounts(totals);
+    notice.textContent = "Тестовая карта · условные точки";
+  } catch {
+    notice.textContent = "Тестовые точки не загрузились. Открыта обзорная карта.";
+  }
+}
+
+if (workMap) {
+  initPortfolioMap(workMap).catch(() => {
+    // The Yandex overview widget remains available without the project layer.
+  });
 }
