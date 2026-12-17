@@ -102,35 +102,11 @@
   fill: currentColor;
   font-size: 10.5px;
   font-weight: 720;
+  animation: corner-repair-seal-spin 32s linear infinite;
   transform-origin: center;
   pointer-events: none;
 }
-.corner-repair-seal-toggle { position: absolute; inset: 0; border: 0; border-radius: 50%; background: transparent; padding: 0; }
-.corner-repair-seal-toggle .icon {
-  position: absolute;
-  inset: auto -2px 6% auto;
-  display: none;
-  width: 25px;
-  height: 25px;
-  padding: 5px;
-  border: 1px solid var(--paper);
-  border-radius: 50%;
-  background: var(--wine);
-  color: var(--paper);
-}
-.corner-repair-seal-toggle:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
-.corner-repair-seal-toggle[aria-pressed="true"]:is(:hover, :focus-visible) .icon:first-child,
-.corner-repair-seal-toggle[aria-pressed="false"] .icon:last-child { display: block; }
 @keyframes corner-repair-seal-spin { to { rotate: 1turn; } }
-@media (prefers-reduced-motion: no-preference) {
-  .corner-repair-seal-ring { animation: corner-repair-seal-spin 32s linear infinite paused; }
-  .corner-repair-seal:has(.corner-repair-seal-toggle:not([hidden])[aria-pressed="true"]) .corner-repair-seal-ring {
-    animation-play-state: running;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .corner-repair-seal-toggle { display: none; }
-}
 .corner-repair-markers button {
   position: absolute;
   top: var(--y);
@@ -302,6 +278,7 @@
 }
 
 .sofa-prices { border-block: 1px solid var(--surface-line); background: var(--surface-soft); }
+.overview-price-jump { margin-top: 20px; }
 .sofa-price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(14px, 2vw, 28px); }
 .sofa-price-panel { overflow: hidden; border: 1px solid var(--surface-line); border-radius: 8px; background: var(--surface); }
 .sofa-price-panel h3 { padding: 14px clamp(14px, 2vw, 30px); background: var(--wine); color: var(--paper); }
@@ -327,29 +304,106 @@
 .service-problem-guide .reupholstery-benefits-list li:first-child { padding-block-start: 0; }
 .service-problem-guide .reupholstery-benefits-list li:last-child { padding-block-end: 0; }
 .service-problem-cta { margin-top: 22px; }
-.service-price-groups { display: grid; gap: 8px; }
-.service-price-group > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 12px clamp(14px, 2vw, 30px);
-  color: var(--wine);
-  font-size: clamp(1.02rem, 1.4vw, 1.3rem);
-  font-weight: 670;
-  list-style: none;
-  cursor: pointer;
+/* Service price index */
+.service-overview-main .sofa-prices {
+  --price-rule: #e4e5e3;
+  --price-ink: #212321;
+  --price-muted: #555955;
+  border: 0;
+  background: #fff;
+  color: var(--price-ink);
 }
-.service-price-group > summary::-webkit-details-marker { display: none; }
-.service-price-group[open]:not([data-closing]) > summary { background: var(--wine); color: var(--paper); }
-.service-price-group[open]:not([data-closing]) > summary .icon { transform: rotate(180deg); }
-.service-price-group > summary:focus-visible { outline-offset: -3px; }
-.service-price-group .service-price-request { color: var(--muted); font-weight: 500; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .service-price-group > summary { transition: background-color 200ms ease, color 200ms ease; }
-  .service-price-group > summary .icon { transition: transform 230ms ease; }
+.service-overview-main .sofa-prices .section-subtitle { color: var(--price-muted); }
+.service-price-catalog { display: grid; gap: clamp(20px, 3vw, 42px); min-width: 0; }
+.service-price-catalog [hidden] { display: none; }
+.service-price-search {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  max-width: 480px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.service-price-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 14px 8px 42px;
+  border: 0;
+  border-radius: 6px;
+  background: #f1f2f0;
+  color: var(--price-ink);
+  font-size: 1rem;
+  font-weight: 450;
+}
+.service-price-search input::placeholder { color: var(--price-muted); }
+.service-price-search .icon {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+.service-price-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: clamp(16px, 2.2vw, 36px);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--price-rule);
+  background: #fff;
+  scrollbar-width: thin;
+  scrollbar-color: #9c9f9b transparent;
+}
+.service-price-nav a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 2px;
+  border-bottom: 3px solid transparent;
+  color: var(--price-muted);
+  font-weight: 590;
+  text-decoration: none;
+}
+.service-price-nav a:hover, .service-price-nav a[aria-current] { color: var(--price-ink); }
+.service-price-nav a[aria-current] { border-bottom-color: #efb900; font-weight: 720; }
+.service-price-nav a:focus-visible { outline-offset: -3px; }
+.service-price-sheets { display: grid; gap: clamp(32px, 5vw, 70px); }
+.service-price-sheet, .service-price-sheets { scroll-margin-top: 114px; }
+.service-price-sheet header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: 12px;
+}
+.service-price-sheet h3 { margin: 0; font-size: clamp(1.35rem, 2vw, 2rem); }
+.service-price-sheet header a { color: var(--price-ink); font-size: .92rem; }
+.service-price-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.service-price-sheet table { width: 100%; border-collapse: collapse; }
+.service-price-sheet th, .service-price-sheet td { padding: 14px 0; vertical-align: middle; text-align: left; }
+.service-price-sheet thead th {
+  border-block: 1px solid var(--price-rule);
+  color: var(--price-muted);
+  font-size: .875rem;
+  font-weight: 550;
+}
+.service-price-sheet tbody tr { border-bottom: 1px solid var(--price-rule); }
+.service-price-sheet th[scope="row"] { padding-right: 14px; font-size: clamp(.94rem, 1.15vw, 1.07rem); font-weight: 580; }
+.service-price-sheet .service-price-subgroup th { color: var(--price-muted); font-size: .875rem; font-weight: 650; }
+.service-price-sheet td, .service-price-sheet thead th:last-child { width: 26%; text-align: right; }
+.service-price-amount { white-space: nowrap; font-size: clamp(1rem, 1.3vw, 1.22rem); font-variant-numeric: tabular-nums; font-weight: 725; }
+.service-price-sheet td small { display: block; color: var(--price-muted); font-size: .8rem; }
+.service-price-status { margin: 0; color: var(--price-muted); }
+.service-price-action { display: flex; justify-content: flex-start; }
+@media (max-width: 740px) {
+  .service-price-nav { top: 56px; gap: 16px; }
+  .service-price-sheet td, .service-price-sheet thead th:last-child { width: 36%; }
+  .service-price-action .button { width: 100%; }
 }
 
 @media (max-width: 900px) {

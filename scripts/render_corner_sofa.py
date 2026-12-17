@@ -5,15 +5,13 @@ from html import escape
 from pathlib import Path
 from string import Template
 
+from render_service_prices import detail_prices, featured_price
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT_PAGE = "peretyazhka-divanov.html"
 SERVICE_PAGE = "peretyazhka-uglovyh-divanov.html"
 CASE = "../portfolio/divany/uglovoy-divan-v-dvuh-ottenkah/"
-PRICE_IDS = (
-    "sofa-corner", "sofa-modular", "sofa-arms", "sofa-filling",
-    "sofa-springs", "sofa-frame", "sofa-mechanism",
-)
 GALLERY = (
     ("petrol", "Бирюзовый диван с широким углом", 960),
     ("cream", "Светлый диван с оттоманкой", 960),
@@ -65,15 +63,14 @@ def render(service_dir, template):
         .replace('<span>Велюр двух оттенков</span>', '<a class="underlined" href="../materials/velour/">Велюр двух оттенков</a>')
         .replace('фото фабрики с Авито', 'общий вид')
     )
-    prices = {}
-    for row_id in PRICE_IDS:
-        row = extract(parent_main, f'<div id="{row_id}">', "</div>")
-        prices[row_id.replace("-", "_")] = re.search(r'<dd class="sofa-price-value">([^<]+)</dd>', row)[1]
+    city_slug = re.search(r'data-region="([^"]+)"', head)[1]
+    featured, suffix = featured_price(city_slug)
+    meta_price = f"{featured}{suffix}" if suffix else "по индивидуальному расчёту"
 
     head = re.sub(r"<title>.*?</title>", f"<title>Перетяжка угловых диванов {city} — цены и ремонт | Граф Диванов</title>", head)
     head = re.sub(
         r'<meta name="description" content="[^"]+">',
-        f'<meta name="description" content="Перетяжка угловых диванов {city} от {prices["sofa_corner"].removeprefix("от ")} за работу. Обновляем обивку по секциям, ремонтируем сиденья, каркас и механизмы. Выезд с образцами бесплатный.">',
+        f'<meta name="description" content="Перетяжка угловых диванов {city} {meta_price}. Обновляем обивку по секциям, ремонтируем сиденья, каркас и механизмы. Выезд с образцами бесплатный.">',
         head,
     )
     head = re.sub(r'<meta name="keywords"[^>]+>\n', "", head)
@@ -81,8 +78,8 @@ def render(service_dir, template):
     site_root = assets[:-len("assets/")]
     landing_link = re.search(r'<link href="[^"]*landing\.css[^"]+" rel="stylesheet"/>', head)[0]
     head = head.replace(landing_link, f'<link href="{site_root}overview.css" rel="stylesheet">\n{landing_link}')
-    head = head.replace("landing.css?v=repair-guide-columns", "landing.css?v=corner-sofa-warranty-ring")
-    head = head.replace("</head>", f'<script defer src="{site_root}service/corner-repairs.js?v=seal"></script>\n</head>')
+    head = head.replace("landing.css?v=repair-guide-columns", "landing.css?v=continuous-warranty-ring")
+    head = head.replace("</head>", f'<script defer src="{site_root}service/corner-repairs.js?v=markers"></script>\n</head>')
     head = head.replace('data-lead-topic="диванов"', 'data-lead-topic="углового дивана"')
 
     city_options = extract(footer, '<div class="city-options"', "</div>")
@@ -97,7 +94,8 @@ def render(service_dir, template):
     )
     main = template.substitute(
         assets=assets, benefits=benefits, city=city, city_sentence="В" + city[1:],
-        portfolio=portfolio, gallery=gallery_buttons(assets), fabric_cards=fabric_cards, **prices,
+        portfolio=portfolio, gallery=gallery_buttons(assets), fabric_cards=fabric_cards,
+        price_grid=detail_prices("corner", city_slug), featured_price=featured, featured_suffix=suffix,
     )
     (service_dir / SERVICE_PAGE).write_text(head + main.rstrip() + footer, encoding="utf-8")
 

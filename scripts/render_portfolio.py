@@ -654,8 +654,7 @@ def render(region: str, base: str, shell: str, suffix: str,
     styles += f'<script defer src="{relative("seo-copy.js", origin)}?v=initially-collapsed"></script>\n'
     if not suffix:
         styles += f'<script defer src="{relative("portfolio/map.js", origin)}?v=work-map-yandex-v2-0-3"></script>\n'
-    script_version = "case-captions" if has_gallery else "portfolio-category-rail"
-    styles += f'<script defer src="{relative("portfolio.js", origin)}?v={script_version}"></script>\n'
+    styles += f'<script defer src="{relative("portfolio.js", origin)}?v=gallery-motion"></script>\n'
     page = page.replace("</head>", styles + "</head>", 1)
     page = page.replace('<main id="main"></main>', f'<main id="main">\n{body}\n</main>', 1)
     destination = SITE / origin / "index.html"

@@ -8,13 +8,6 @@ const repairMarkers = Array.from(repairDiagram.querySelectorAll(".corner-repair-
   };
 });
 
-const sealToggle = repairDiagram.querySelector(".corner-repair-seal-toggle");
-sealToggle.addEventListener("click", () => {
-  const isSpinning = sealToggle.getAttribute("aria-pressed") === "true";
-  sealToggle.setAttribute("aria-pressed", String(!isSpinning));
-});
-sealToggle.hidden = false;
-
 for (const marker of repairMarkers) {
   marker.button.addEventListener("click", () => {
     const selectMarker = marker.button.getAttribute("aria-pressed") === "false";

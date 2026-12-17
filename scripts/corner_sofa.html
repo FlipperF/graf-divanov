@@ -11,7 +11,7 @@
       </nav>
       <h1 id="corner-title">Перетяжка угловых диванов <span>${city}</span></h1>
       <p>Перетягиваем Г- и П-образные диваны, модели с оттоманкой и отдельные модули. Вместе с обивкой можем восстановить посадку, крепления секций и механизм раскладывания.</p>
-      <p class="corner-starting-price"><strong>${sofa_corner}</strong> за работу</p>
+      <p class="corner-starting-price"><strong>${featured_price}</strong>${featured_suffix}</p>
       <div class="corner-actions">
         <button class="button button-gold" data-lead="estimate" data-service="Перетяжка углового дивана" type="button">Рассчитать стоимость</button>
         <a class="underlined" href="#corner-gallery">Посмотреть диваны</a>
@@ -88,10 +88,6 @@
                 <circle cx="17" cy="80" r="2" fill="var(--gold)"/>
                 <circle cx="143" cy="80" r="2" fill="var(--gold)"/>
               </svg>
-              <button class="corner-repair-seal-toggle" type="button" aria-label="Вращение надписи вокруг логотипа" aria-pressed="true" hidden>
-                <svg class="icon" aria-hidden="true"><use href="#gd-icon-pause"></use></svg>
-                <svg class="icon" aria-hidden="true"><use href="#gd-icon-play"></use></svg>
-              </button>
             </div>
             <div class="corner-repair-markers" role="group" aria-label="Участки углового дивана">
               <button type="button" aria-controls="corner-repair-fabric" aria-pressed="false" style="--x: 51%; --y: 30%" aria-label="1. Обивка и подлокотники">1</button>
@@ -128,25 +124,9 @@
         <h2 id="corner-prices-title">Цены на перетяжку и ремонт угловых диванов <span>${city}</span></h2>
         <p class="section-subtitle">В прайсе указана стартовая стоимость работы. Ткань, наполнитель и запчасти считаем отдельно.</p>
       </div>
-      <div class="sofa-price-grid">
-        <section class="sofa-price-panel">
-          <h3>Обивка</h3>
-          <dl>
-            <div><dt>Угловой диван целиком</dt><dd class="sofa-price-value">${sofa_corner}</dd><dd class="sofa-price-detail">На цену влияют длина обеих сторон и число деталей.</dd></div>
-            <div><dt>Один съёмный модуль</dt><dd class="sofa-price-value">${sofa_modular}</dd><dd class="sofa-price-detail">Учитываем видимые поверхности, включая боковину модуля.</dd></div>
-            <div><dt>Подлокотники</dt><dd class="sofa-price-value">${sofa_arms}</dd><dd class="sofa-price-detail">Можно обновить отдельно, если ткань на соседних деталях сохранилась.</dd></div>
-          </dl>
-        </section>
-        <section class="sofa-price-panel">
-          <h3>Ремонт</h3>
-          <dl>
-            <div><dt>Замена поролона в сиденье</dt><dd class="sofa-price-value">${sofa_filling}</dd></div>
-            <div><dt>Замена пружинного блока</dt><dd class="sofa-price-value">${sofa_springs}</dd></div>
-            <div><dt>Ремонт каркаса</dt><dd class="sofa-price-value">${sofa_frame}</dd></div>
-            <div><dt>Замена механизма</dt><dd class="sofa-price-value">${sofa_mechanism}</dd></div>
-          </dl>
-        </section>
-      </div>
+      <!-- service-prices:start -->
+      ${price_grid}
+      <!-- service-prices:end -->
       <div class="reupholstery-estimate">
         <div>
           <h3>Узнайте стоимость перетяжки вашего дивана</h3>

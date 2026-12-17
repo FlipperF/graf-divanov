@@ -1,0 +1,484 @@
+{
+  "items": {
+    "sofa-straight": {
+      "title": "Прямой двухместный диван",
+      "amount": 17900,
+      "description": "На цену влияют длина дивана и форма подлокотников."
+    },
+    "sofa-corner": {
+      "title": "Угловой диван целиком",
+      "amount": 28500,
+      "description": "Смету рассчитываем по размерам и количеству секций.",
+      "href": "peretyazhka-uglovyh-divanov.html"
+    },
+    "sofa-modular": {
+      "title": "Перетяжка одного модуля",
+      "amount": 9500,
+      "description": "Считаем каждый модуль с учётом видимых сторон.",
+      "unit": "за модуль"
+    },
+    "sofa-leather": {
+      "title": "Перетяжка кожаного дивана",
+      "amount": 17500,
+      "description": "Сравним натуральную кожу и экокожу по образцам и посчитаем расход."
+    },
+    "sofa-velour": {
+      "title": "Обивка велюром",
+      "amount": 15000,
+      "description": "Расход зависит от размеров дивана и направления ворса."
+    },
+    "sofa-arms": {
+      "title": "Подлокотники",
+      "amount": 3000,
+      "description": "Можно перетянуть отдельно, если остальная обивка в хорошем состоянии."
+    },
+    "sofa-filling": {
+      "title": "Замена поролона в сиденье",
+      "amount": 3500,
+      "description": "Сначала проверим, просел сам поролон или опора под ним."
+    },
+    "sofa-springs": {
+      "title": "Замена пружинного блока",
+      "amount": 4500,
+      "description": "Новый блок подбирают по размеру и конструкции дивана."
+    },
+    "sofa-mechanism": {
+      "title": "Замена механизма",
+      "amount": 2500,
+      "description": "Цена работы зависит от типа механизма. Новый механизм оплачивается отдельно."
+    },
+    "sofa-frame": {
+      "title": "Ремонт каркаса",
+      "amount": 3000,
+      "description": "Мастер осмотрит соединения, основание и повреждённые детали."
+    },
+    "chair-filling": {
+      "title": "Замена наполнителя кресла",
+      "amount": 3000,
+      "unit": "за сиденье",
+      "benchmark_sources": [
+        "apollon",
+        "bkremont"
+      ]
+    },
+    "chairs-1": {
+      "title": "Домашнее кресло",
+      "amount": 5500,
+      "unit": "за кресло",
+      "benchmark_sources": [
+        "riomm",
+        "green-sofa"
+      ]
+    },
+    "chairs-2": {
+      "title": "Кожаное кресло",
+      "amount": 7500,
+      "unit": "за кресло",
+      "benchmark_sources": [
+        "green-sofa",
+        "antex",
+        "bkremont"
+      ]
+    },
+    "chairs-3": {
+      "title": "Офисное кресло",
+      "amount": 4500,
+      "unit": "за кресло",
+      "benchmark_sources": [
+        "green-sofa",
+        "antex"
+      ]
+    },
+    "chairs-4": {
+      "title": "Кресло-кровать",
+      "amount": 6500,
+      "unit": "за кресло",
+      "benchmark_sources": [
+        "green-sofa",
+        "riomm"
+      ]
+    },
+    "beds-1": {
+      "title": "Мягкое изголовье",
+      "amount": 9000,
+      "unit": "за изголовье",
+      "benchmark_sources": [
+        "antex",
+        "riomm"
+      ]
+    },
+    "beds-2": {
+      "title": "Двуспальная кровать",
+      "amount": 18000,
+      "unit": "за кровать",
+      "benchmark_sources": [
+        "antex",
+        "riomm"
+      ]
+    },
+    "beds-3": {
+      "title": "Односпальная кровать",
+      "amount": 13500,
+      "unit": "за кровать",
+      "benchmark_sources": [
+        "antex",
+        "riomm"
+      ]
+    },
+    "beds-4": {
+      "title": "Боковины и изножье",
+      "amount": 8000,
+      "unit": "за комплект деталей",
+      "benchmark_sources": [
+        "riomm"
+      ]
+    },
+    "stools-1": {
+      "title": "Кухонный стул",
+      "amount": 1900,
+      "unit": "за стул",
+      "benchmark_sources": [
+        "antex",
+        "riomm"
+      ]
+    },
+    "stools-2": {
+      "title": "Барный стул",
+      "amount": 2500,
+      "unit": "за стул",
+      "benchmark_sources": [
+        "green-sofa",
+        "horeca"
+      ]
+    },
+    "stools-3": {
+      "title": "Сиденье стула",
+      "amount": 1200,
+      "unit": "за сиденье",
+      "benchmark_sources": [
+        "antex",
+        "green-sofa"
+      ]
+    },
+    "stools-4": {
+      "title": "Спинка стула",
+      "amount": 1100,
+      "unit": "за спинку",
+      "benchmark_sources": [
+        "antex",
+        "green-sofa"
+      ]
+    },
+    "kitchens-1": {
+      "title": "Кухонный уголок целиком",
+      "amount": 12000,
+      "unit": "за уголок",
+      "benchmark_sources": [
+        "riomm",
+        "antex"
+      ]
+    },
+    "kitchens-2": {
+      "title": "Кухонный диван",
+      "amount": 14000,
+      "unit": "за диван",
+      "benchmark_sources": [
+        "riomm",
+        "antex"
+      ]
+    },
+    "kitchens-3": {
+      "title": "Сиденья уголка",
+      "amount": 7000,
+      "unit": "за комплект сидений",
+      "benchmark_sources": [
+        "riomm"
+      ]
+    },
+    "kitchens-4": {
+      "title": "Спинки уголка",
+      "amount": 5000,
+      "unit": "за комплект спинок",
+      "benchmark_sources": [
+        "riomm"
+      ]
+    },
+    "restoration-1": {
+      "title": "Деревянный стол",
+      "amount": 12900,
+      "unit": "за стол",
+      "benchmark_sources": [
+        "rekvadrat",
+        "wood-rest"
+      ]
+    },
+    "restoration-2": {
+      "title": "Комод или тумба",
+      "amount": 12000,
+      "unit": "за изделие",
+      "benchmark_sources": [
+        "wood-rest",
+        "rekvadrat"
+      ]
+    },
+    "restoration-3": {
+      "title": "Восстановление покрытия на плоской поверхности",
+      "amount": 4000,
+      "unit": "за м²",
+      "benchmark_sources": [
+        "wood-rest"
+      ]
+    },
+    "restoration-4": {
+      "title": "Локальное устранение скола или царапины",
+      "amount": 3000,
+      "unit": "за повреждение",
+      "benchmark_sources": [
+        "wood-rest"
+      ]
+    },
+    "business-1": {
+      "title": "Стулья для кафе и ресторанов",
+      "amount": 2700,
+      "unit": "за стул",
+      "benchmark_sources": [
+        "horeca"
+      ]
+    },
+    "business-2": {
+      "title": "Прямые диваны для офисов и приёмных",
+      "amount": 17900,
+      "unit": "за диван",
+      "benchmark_sources": [
+        "riomm",
+        "antex"
+      ]
+    },
+    "business-3": {
+      "title": "Стационарные банкетки для зон ожидания",
+      "amount": 10000,
+      "unit": "за пог. м посадки",
+      "benchmark_sources": [
+        "horeca"
+      ]
+    }
+  },
+  "pages": {
+    "overview": {
+      "categories": [
+        {
+          "id": "sofas",
+          "title": "Диваны",
+          "href": "peretyazhka-divanov.html",
+          "sections": [
+            {
+              "title": "Полная и частичная перетяжка",
+              "items": [
+                "sofa-straight",
+                "sofa-corner",
+                "sofa-modular",
+                "sofa-arms"
+              ]
+            },
+            {
+              "title": "Варианты обивки",
+              "items": [
+                "sofa-leather",
+                "sofa-velour"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "repair",
+          "title": "Ремонт мягкой мебели",
+          "href": "remont-myagkoy-mebeli.html",
+          "sections": [
+            {
+              "title": "Наполнитель и пружины",
+              "items": [
+                "sofa-filling",
+                "chair-filling",
+                "sofa-springs"
+              ]
+            },
+            {
+              "title": "Механизмы раскладывания",
+              "items": [
+                "sofa-mechanism"
+              ]
+            },
+            {
+              "title": "Каркас и соединения",
+              "items": [
+                "sofa-frame"
+              ]
+            }
+          ],
+          "nav_title": "Ремонт"
+        },
+        {
+          "id": "chairs",
+          "title": "Кресла",
+          "href": "peretyazhka-kresel.html",
+          "sections": [
+            {
+              "items": [
+                "chairs-1",
+                "chairs-2",
+                "chairs-3",
+                "chairs-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beds",
+          "title": "Кровати и изголовья",
+          "href": "peretyazhka-krovatey.html",
+          "sections": [
+            {
+              "items": [
+                "beds-1",
+                "beds-2",
+                "beds-3",
+                "beds-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stools",
+          "title": "Стулья",
+          "href": "peretyazhka-stulev.html",
+          "sections": [
+            {
+              "items": [
+                "stools-1",
+                "stools-2",
+                "stools-3",
+                "stools-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kitchens",
+          "title": "Кухонные уголки",
+          "href": "peretyazhka-kuhonnyh-ugolkov.html",
+          "sections": [
+            {
+              "items": [
+                "kitchens-1",
+                "kitchens-2",
+                "kitchens-3",
+                "kitchens-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "restoration",
+          "title": "Деревянная мебель",
+          "href": "restavratsiya-derevyannoy-mebeli.html",
+          "sections": [
+            {
+              "items": [
+                "restoration-1",
+                "restoration-2",
+                "restoration-3",
+                "restoration-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eight-march",
+          "title": "Мебель «8 Марта»",
+          "href": "peretyazhka-mebeli-8-marta.html",
+          "sections": [
+            {
+              "items": [
+                "sofa-straight",
+                "sofa-corner",
+                "sofa-modular",
+                "chairs-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "business",
+          "title": "Для бизнеса",
+          "href": "peretyazhka-mebeli-dlya-biznesa.html",
+          "sections": [
+            {
+              "items": [
+                "business-1",
+                "business-2",
+                "business-3",
+                "beds-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sofas": {
+      "sections": [
+        {
+          "title": "Перетяжка",
+          "items": [
+            "sofa-straight",
+            "sofa-corner",
+            "sofa-modular",
+            "sofa-arms",
+            "sofa-leather",
+            "sofa-velour"
+          ]
+        },
+        {
+          "title": "Ремонт",
+          "items": [
+            "sofa-filling",
+            "sofa-springs",
+            "sofa-frame",
+            "sofa-mechanism"
+          ]
+        }
+      ]
+    },
+    "corner": {
+      "featured_item": "sofa-corner",
+      "sections": [
+        {
+          "title": "Перетяжка",
+          "items": [
+            "sofa-corner",
+            "sofa-modular",
+            "sofa-arms"
+          ]
+        },
+        {
+          "title": "Ремонт",
+          "items": [
+            "sofa-filling",
+            "sofa-springs",
+            "sofa-frame",
+            "sofa-mechanism"
+          ]
+        }
+      ]
+    }
+  },
+  "benchmark_sources": {
+    "riomm": "https://riomm-pereobivka.ru/price/",
+    "antex": "https://moscvamebel.ru/pricelist",
+    "green-sofa": "https://peretyazhka-mebeli-msk.ru/ceny",
+    "apollon": "https://apollonhouse.ru/uslugi/",
+    "wood-rest": "https://wood-rest.ru/blog/skolko-stoit-restavratsiya-mebeli-v-moskve/",
+    "rekvadrat": "https://rekvadrat.ru/price/",
+    "horeca": "https://riomm-pereobivka.ru/peretyazhka-i-restavratsiya-mebeli-dlya-barov-i-restoranov",
+    "bkremont": "https://bkremont.ru/peretyazhka-mebeli-8-marta/"
+  }
+}
